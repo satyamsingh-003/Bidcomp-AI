@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="800" viewBox="0 0 1320 800">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-open-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-open-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-open-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-open-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-open-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-open-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-open-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- Crow's foot: One and only one (||) -->
+    <marker id="cf-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="16" markerHeight="14" orient="auto-start-reverse">
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+    </marker>
+    <!-- Crow's foot: Zero or many (o<) -->
+    <marker id="cf-many-opt" viewBox="0 0 22 14" refX="20" refY="7" markerWidth="20" markerHeight="14" orient="auto-start-reverse">
+      <circle cx="6" cy="7" r="3.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+      <line x1="12" y1="7" x2="20" y2="2" stroke="#1E3A8A" stroke-width="1.8"/>
+      <line x1="12" y1="7" x2="20" y2="7" stroke="#1E3A8A" stroke-width="1.8"/>
+      <line x1="12" y1="7" x2="20" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+    </marker>
+    <!-- Crow's foot: Zero or one (o|) -->
+    <marker id="cf-one-opt" viewBox="0 0 20 14" refX="18" refY="7" markerWidth="18" markerHeight="14" orient="auto-start-reverse">
+      <circle cx="6" cy="7" r="3.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+      <line x1="14" y1="2" x2="14" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+    </marker>
+    <!-- UML Triangle (hollow) -->
+    <marker id="uml-inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+    </marker>
+    <!-- UML Diamond (filled composition) -->
+    <marker id="uml-comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.2"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter></defs>
+  <rect width="1320" height="800" fill="#FFFFFF"/>
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1320" height="64" fill="#F8FAFC"/>
+  <line x1="0" y1="64" x2="1320" y2="64" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="24" y="16" width="6" height="32" rx="3" fill="#1E3A8A"/>
+  <text x="42" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">BidCompAI — Data Flow Diagram (Level 0: Context Diagram)</text>
+  <text x="42" y="53" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">System boundary, external entities, and primary input/output data flows derived from BidCompAI source code</text>
+  <text x="1292" y="41" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">BidCompAI · GeM Bid Compliance Platform</text>
+  <circle cx="660" cy="420" r="126" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.8" filter="url(#shadow)"/><line x1="543" y1="372" x2="777" y2="372" stroke="#1E3A8A" stroke-width="1.5"/><text x="660" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">Process 0</text><text x="660" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">BidCompAI</text><text x="660" y="432" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">AI-Powered GeM Bid Compliance</text><text x="660" y="450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Verification Platform</text><rect x="32" y="340" width="188" height="150" rx="2" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"  filter="url(#shadow)"/><path d="M 34 340 H 218 Q 220 340 220 342 V 368 H 32 V 342 Q 32 340 34 340 Z" fill="#1E3A8A"/><line x1="32" y1="368" x2="220" y2="368" stroke="#1E3A8A" stroke-width="1"/><text x="126" y="359" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">External Entity</text><text x="126" y="384" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">BIDDER</text><text x="126" y="399" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">(Vendor / MSME)</text><rect x="1100" y="340" width="188" height="150" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="2"  filter="url(#shadow)"/><path d="M 1102 340 H 1286 Q 1288 340 1288 342 V 368 H 1100 V 342 Q 1100 340 1102 340 Z" fill="#059669"/><line x1="1100" y1="368" x2="1288" y2="368" stroke="#059669" stroke-width="1"/><text x="1194" y="359" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">External Entity</text><text x="1194" y="384" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">GOVERNMENT BUYER</text><text x="1194" y="399" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">(Procurement Officer)</text><rect x="535" y="96" width="250" height="96" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"  filter="url(#shadow)"/><path d="M 537 96 H 783 Q 785 96 785 98 V 124 H 535 V 98 Q 535 96 537 96 Z" fill="#2563EB"/><line x1="535" y1="124" x2="785" y2="124" stroke="#2563EB" stroke-width="1"/><text x="660" y="115" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">External Entity</text><text x="660" y="140" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">GOOGLE GEMINI AI API</text><text x="660" y="155" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">(gemini-1.5-flash)</text><path d="M 220 355 L 548 355" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="258.05" y="333" width="247.89999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="382" y="344" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">1. Registration, Login &amp; Role Selection</text><path d="M 220 392 L 536 392" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="251" y="370" width="254" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="378" y="381" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">2. Company KYC (PAN, GSTIN, Udyam, IFSC)</text><path d="M 220 429 L 534 429" fill="none" stroke="#2563EB" stroke-width="1.6"   marker-end="url(#arr-blue)"/><rect x="250" y="407" width="254" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="377" y="418" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">3. Statutory Vault PDFs &amp; GeM Tender PDF</text><path d="M 542 466 L 220 466" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="263.15" y="471" width="235.7" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="381" y="482" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">4. Audit Report, Score (0-100) &amp; Gaps</text><path d="M 562 502 L 180 502 L 180 490" fill="none" stroke="#D97706" stroke-width="1.6"   marker-end="url(#arr-amber)"/><rect x="224.70000000000002" y="509" width="290.59999999999997" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="370" y="520" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#D97706">5. Re-verification &amp; Auto-Drafted Declarations</text><path d="M 615 298 L 615 192" fill="none" stroke="#2563EB" stroke-width="1.6"   marker-end="url(#arr-blue)"/><rect x="366.05" y="234" width="247.89999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="490" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">Tender Text Excerpt &amp; KYC/Vault Summary</text><path d="M 705 192 L 705 298" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="706.05" y="234" width="247.89999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="830" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Structured Clause Analysis &amp; Score JSON</text><path d="M 1100 370 L 776 370" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="826.25" y="347" width="223.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="938" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">6. Buyer Login &amp; Evaluation Request</text><path d="M 786 420 L 1100 420" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="806.85" y="397" width="272.3" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="943" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">7. Multi-Bidder Matrix &amp; Compliance Results</text><path d="M 778 468 L 1100 468" fill="none" stroke="#475569" stroke-width="1.6"   marker-end="url(#arr-slate)"/><rect x="791.65" y="473" width="296.7" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="940" y="484" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">8. Qualification Summary &amp; Printable Cert / CSV</text><rect x="32" y="650" width="1256" height="106" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"  filter="url(#shadow)"/><text x="660" y="672" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">DFD Level 0 — Notation &amp; Scope Legend (Balanced with Level 1)</text><text x="660" y="689" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Rectangle = External Entity (Bidder, Government Buyer, Google Gemini AI API)   |   Circle = Central System Process (0 BidCompAI)</text><text x="660" y="707" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Directional Arrows = Verified Data Flows implemented in server/routes/* and frontend controllers (no live govt gateway APIs claimed)</text><text x="660" y="725" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Note: All Bidder/Buyer interactions traverse REST endpoints (/api/auth, /api/bidder, /api/audits, /api/buyer/evaluations).</text>
+</svg>

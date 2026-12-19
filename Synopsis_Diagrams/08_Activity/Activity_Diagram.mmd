@@ -1,0 +1,16 @@
+flowchart TD
+    Start(("Start")) --> KYC["1. Login & Complete Company KYC"]
+    KYC --> Upload["2. Upload Vault or GeM Tender PDF"]
+    Upload --> CheckPDF{"Valid .pdf, <=10MB,\n%PDF-, No /Encrypt?"}
+    CheckPDF -->|"No"| Err["Reject with Guardrail Error (400)"]
+    CheckPDF -->|"Yes"| Extract["3. Save to server/uploads/ & pdf-parse"]
+    Extract --> Route{"Vault Doc or\nTender Audit?"}
+    Route -->|"Vault Doc"| VaultRule["PAN/GSTIN Match + Expiry Gatekeeper"] --> SaveVault["Save VaultDoc"]
+    Route -->|"Tender Audit"| CheckAI{"GEMINI_API_KEY\nReachable?"}
+    CheckAI -->|"Yes"| Gemini["4a. Gemini 1.5 Flash Clause JSON"]
+    CheckAI -->|"No / Error"| Det["4b. Deterministic Fallback Scoring"]
+    Gemini & Det --> SaveAudit["5. Save AuditReport (0-100, v1)"]
+    SaveAudit --> Review["6. Review Readiness Score & Gaps"]
+    Review --> FixCheck{"Gaps to Fix?"}
+    FixCheck -->|"Yes"| Reverify["7. Fix / Auto-Draft Declaration -> Re-verify (v2)"] --> SaveAudit
+    FixCheck -->|"No / Ready"| Report["8. Print A4 Certificate / Export CSV"] --> End(("End"))

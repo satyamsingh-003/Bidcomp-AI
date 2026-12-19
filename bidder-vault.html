@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Vault — BidCompAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app-shell.css" />
+</head>
+<body>
+<script src="js/api.js"></script><script src="js/state.js"></script>
+<script src="js/layout.js"></script>
+<script>renderAppShell('vault');</script>
+<script src="js/vault.js"></script>
+
+<!-- ══ PAGE CONTENT ══════════════════════════════════════════════════════ -->
+<div class="app-content-wide" style="max-width:1160px;">
+
+  <!-- Header row -->
+  <div class="welcome-row">
+    <div>
+      <div class="welcome-title">Document Vault</div>
+      <div class="welcome-sub">Manage GeM-compliant certificates with automated integrity, expiry, and identity checks.</div>
+    </div>
+    <a href="bidder-audit-new.html" class="btn btn-blue btn-lg">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+      </svg>
+      Proceed to New Bid Audit →
+    </a>
+  </div>
+
+  <!-- EMD Banner (dynamic) -->
+  <div id="emdBanner" class="emd-banner emd-banner--eligible">
+    <!-- Filled by VaultController.init() -->
+  </div>
+
+  <!-- Expiry alert (dynamic) -->
+  <div class="alert alert-warn" id="vaultExpiryAlert" style="display:none; margin-bottom:1.25rem;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <span id="vaultExpiryAlertText"></span>
+  </div>
+
+  <!-- ── UPLOAD CARD ─────────────────────────────────────────────────────── -->
+  <div class="vault-upload-card" id="vaultUploadCard">
+    <div class="vault-upload-header">
+      <div>
+        <span class="vault-upload-header-title">Upload New Certificate</span>
+        <p style="font-size:0.78rem; color:var(--slate-500); margin-top:0.2rem;">PDFs are checked for size, encryption, and cross-document PAN identity in real time.</p>
+      </div>
+      <span class="badge badge-blue">GeM Portal Standards</span>
+    </div>
+
+    <div class="vault-upload-body">
+      <!-- Guardrail alert (shown when tests or real validation triggers) -->
+      <div class="upload-guardrail-alert" id="uploadGuardrailAlert"></div>
+
+      <!-- Meta fields row -->
+      <div class="vault-upload-meta">
+        <div class="form-group">
+          <label class="form-label" for="uploadCategory">Document Category *</label>
+          <select class="form-input" id="uploadCategory">
+            <option value="">— Select category —</option>
+            <option>GST Certificate</option>
+            <option>PAN Card</option>
+            <option>Udyam MSME Certificate</option>
+            <option>ISO 9001 Certificate</option>
+            <option>Audited Turnover Sheet</option>
+            <option>OEM Authorization (MAF)</option>
+            <option>Startup DPIIT Certificate</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="uploadIssueDate">Issue Date</label>
+          <input type="date" class="form-input" id="uploadIssueDate"
+            max="${new Date().toISOString().split('T')[0]}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="uploadExpiryDate">Valid Till Date</label>
+          <input type="date" class="form-input" id="uploadExpiryDate"
+            min="${new Date().toISOString().split('T')[0]}" />
+        </div>
+      </div>
+
+      <!-- Drop zone -->
+      <div class="vault-drop-zone" id="vaultDropZone">
+        <!-- Filled dynamically by VaultController.init() -->
+      </div>
+
+      <!-- Upload button -->
+      <div style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
+        <button class="btn btn-blue btn-lg" id="uploadCommitBtn" onclick="window._vaultCommitUpload()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Upload Document
+        </button>
+        <button class="btn btn-outline" onclick="
+          document.getElementById('uploadCategory').value='';
+          document.getElementById('uploadIssueDate').value='';
+          document.getElementById('uploadExpiryDate').value='';
+          document.getElementById('vaultDropZone').innerHTML=window._getDropZoneDefaultHtml();
+          document.getElementById('uploadGuardrailAlert').className='upload-guardrail-alert';
+          window._stagedFile=null;">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Guardrail simulation test pills -->
+    <div class="guardrail-test-row">
+      <span class="guardrail-test-label">🧪 Test Blockers:</span>
+      <button class="test-pill test-pill--size" onclick="triggerGuardrail('size')">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/></svg>
+        Test &gt;10MB File Block
+      </button>
+      <button class="test-pill test-pill--pass" onclick="triggerGuardrail('password')">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Test Password-Protected PDF Block
+      </button>
+      <button class="test-pill test-pill--mismatch" onclick="triggerGuardrail('mismatch')">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        Test PAN/GST Mismatch Block
+      </button>
+    </div>
+  </div>
+
+  <!-- ── FILTER BAR + GRID ───────────────────────────────────────────────── -->
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1.125rem; flex-wrap:wrap;">
+    <div class="filter-pills">
+      <button class="filter-pill active" data-vault-filter="all"
+        onclick="window._vaultApplyFilter('all')">All Documents</button>
+      <button class="filter-pill" data-vault-filter="verified"
+        onclick="window._vaultApplyFilter('verified')">Verified</button>
+      <button class="filter-pill" data-vault-filter="expiring"
+        onclick="window._vaultApplyFilter('expiring')">Expiring Soon</button>
+    </div>
+    <div style="font-size:0.78rem; color:var(--slate-400);" id="docCountLabel">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- Document cards grid -->
+  <div class="doc-cards-grid" id="docCardsGrid">
+    <!-- Rendered by VaultController -->
+  </div>
+
+</div>
+
+<!-- ══ PREVIEW MODAL ═══════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true">
+  <div class="preview-modal-box">
+    <div id="previewModalContent">
+      <!-- Filled by VaultController.openPreviewModal() -->
+    </div>
+  </div>
+</div>
+
+<!-- ══ REPLACE MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="replaceModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div id="replaceModalContent">
+      <!-- Filled by VaultController.openReplaceModal() -->
+    </div>
+  </div>
+</div>
+
+
+<script src="js/vault-page.js"></script>
+</body>
+</html>

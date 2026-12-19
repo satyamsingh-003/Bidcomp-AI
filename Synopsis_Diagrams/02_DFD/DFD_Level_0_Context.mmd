@@ -1,0 +1,17 @@
+flowchart LR
+    Bidder["Bidder (Vendor / MSME)"]
+    Buyer["Government Buyer (Procurement Officer)"]
+    Gemini["Google Gemini AI API"]
+    Sys(("0\nBidCompAI\nPlatform"))
+
+    Bidder -->|"Registration, Login & Role"| Sys
+    Bidder -->|"Company KYC (PAN, GSTIN, Udyam, IFSC, Turnover)"| Sys
+    Bidder -->|"Vault PDFs & GeM Tender PDF"| Sys
+    Sys -->|"Readiness Score (0-100), Gaps & Audit Report"| Bidder
+    Sys -->|"Re-Verification & Auto-Drafted Declarations"| Bidder
+
+    Sys -->|"Extracted Tender Text + KYC/Vault Context"| Gemini
+    Gemini -->|"Structured Clause Evaluation JSON"| Sys
+
+    Buyer -->|"Buyer Login & Evaluation Request"| Sys
+    Sys -->|"Bidder Comparison Matrix & Audit Certificate"| Buyer

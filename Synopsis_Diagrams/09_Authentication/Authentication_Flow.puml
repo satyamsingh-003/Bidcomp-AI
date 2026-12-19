@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+|Client (api.js / auth.js)|
+start
+:Submit Login / Register + Role;
+
+|authController.js|
+:Query User (+passwordHash);
+if (Role matches & bcrypt.compare() OK?) then (no)
+  :Return 401 / 403 Error;
+  stop
+else (yes)
+  :Sign JWT ({id, role}, 7d);
+  :Set HTTP-Only Cookie (bidcomp_token);
+endif
+
+|Client (api.js / auth.js)|
+:Redirect by role & isProfileComplete;
+:Send subsequent request with bidcomp_token;
+
+|middleware/auth.js|
+:protect() extracts cookie or Bearer token;
+if (jwt.verify() valid & User in DB?) then (no)
+  :Return 401 Unauthorized;
+  stop
+else (yes)
+  if (requireRole(expectedRole) matches?) then (no)
+    :Return 403 Forbidden;
+    stop
+  else (yes)
+    |Route Controller|
+    :Execute Protected Endpoint;
+  endif
+endif
+stop
+@enduml

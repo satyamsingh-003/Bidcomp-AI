@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidCompAI — AI-Powered GeM Bid Compliance Platform</title>
+  <meta name="description" content="Automate your GeM bid compliance verification with AI. Instant KYC checks, document validation, and audit certificates for Indian government procurement." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Landing-specific styles ── */
+    .hero-section {
+      background: linear-gradient(160deg, var(--slate-50) 0%, #EFF6FF 50%, #F0FDF4 100%);
+      padding: 5rem 0 6rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.875rem;
+      background: var(--navy-100);
+      color: var(--navy-700);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--navy-900);
+      margin-bottom: 1.25rem;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--navy-700), var(--navy-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.0625rem;
+      color: var(--slate-600);
+      margin-bottom: 2rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--slate-200);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Scorecard card */
+    .scorecard {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 20px 50px rgba(15,23,42,.12), 0 8px 16px rgba(15,23,42,.06);
+      overflow: visible;
+      position: relative;
+    }
+    .scorecard-header {
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .scorecard-gauge-section {
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .scorecard-verify {
+      padding: 1rem 1rem 0.5rem;
+    }
+    .scorecard-footer {
+      padding: 1rem 1.5rem;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-100);
+      border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .scan-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--emerald-600);
+    }
+    .scan-pulse {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      animation: pulseGlow 1.5s infinite;
+    }
+
+    /* Section headers */
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .section-header p {
+      color: var(--slate-500);
+      font-size: 1rem;
+    }
+
+    /* How it works */
+    .hiw-section {
+      background: var(--white);
+    }
+    .hiw-stepper-wrap {
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+    .step-preview-box {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-2xl);
+      padding: 2rem;
+      min-height: 200px;
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+
+    /* Guardrails */
+    .guardrails-section {
+      background: linear-gradient(180deg, var(--slate-50) 0%, #EFF6FF 100%);
+    }
+    .guardrail-icon-bg-blue    { background: #DBEAFE; color: var(--navy-700); }
+    .guardrail-icon-bg-emerald { background: var(--emerald-100); color: var(--emerald-600); }
+    .guardrail-icon-bg-amber   { background: var(--amber-100); color: var(--amber-600); }
+    .guardrail-icon-bg-purple  { background: #EDE9FE; color: #7C3AED; }
+    .guardrail-icon-bg-crimson { background: var(--crimson-100); color: var(--crimson-600); }
+
+    /* For Buyers */
+    .buyers-section {
+      background: var(--navy-900);
+      position: relative;
+      overflow: hidden;
+    }
+    .buyers-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 10% 50%, rgba(37,99,235,0.3) 0%, transparent 60%),
+                  radial-gradient(ellipse at 90% 50%, rgba(16,185,129,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .buyers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 768px) {
+      .buyers-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .buyer-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      transition: background var(--transition-fast);
+    }
+    .buyer-feature:hover { background: rgba(255,255,255,0.05); }
+    .buyer-feat-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 2.5rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--slate-500); font-weight: 500; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      padding: 3rem 0 2rem;
+      color: var(--slate-400);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-brand p { font-size: 0.85rem; margin-top: 0.75rem; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--slate-400);
+      transition: color var(--transition-fast);
+    }
+    .footer-links a:hover { color: white; }
+    .footer-links h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-300); margin-bottom: 0.25rem; }
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 68px;
+      left: 0; right: 0;
+      background: white;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      z-index: 850;
+    }
+    .mobile-menu a {
+      display: block;
+      padding: 0.6rem 0;
+      font-weight: 500;
+      color: var(--slate-700);
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu .mobile-menu-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────────────────── -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+
+    <a href="index.html" class="navbar-brand" aria-label="BidCompAI Home">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      BidCompAI
+    </a>
+
+    <div class="navbar-links" role="list">
+      <a href="#features" role="listitem">Features</a>
+      <a href="#how-it-works" role="listitem">How It Works</a>
+      <a href="#guardrails" role="listitem">Smart Guardrails</a>
+      <a href="#for-buyers" role="listitem">For Buyers</a>
+    </div>
+
+    <div class="navbar-actions">
+      <!-- Guest state -->
+      <div id="guestActions" style="display:flex; gap:0.625rem; align-items:center;">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <!-- Logged-in state -->
+      <div id="authActions" style="display:none; gap:0.625rem; align-items:center;">
+        <span style="font-size:0.82rem; color:var(--slate-600);">Hi, <strong id="authUserName"></strong></span>
+        <button id="navDashBtn" class="btn btn-blue btn-sm">Go to Dashboard</button>
+        <button id="navLogoutBtn" class="btn btn-outline btn-sm">Logout</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#guardrails">Smart Guardrails</a>
+    <a href="#for-buyers">For Buyers</a>
+    <div class="mobile-menu-actions">
+      <a href="login.html" class="btn btn-outline btn-sm" style="flex:1; text-align:center;">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" style="flex:1; text-align:center;">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO SECTION ────────────────────────────────────────────────────── -->
+<section class="hero-section" id="features">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left column -->
+      <div>
+        <div class="hero-eyebrow animate-fade-up hero-animate">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          AI-Powered · GeM Procurement · Government of India
+        </div>
+
+        <h1 class="hero-title animate-fade-up hero-animate delay-100">
+          Automate Your<br/><span>GeM Bid Compliance</span>
+        </h1>
+
+        <p class="hero-subtitle animate-fade-up hero-animate delay-200">
+          Instantly verify every GeM tender clause against your company's KYC documents, GSTIN, PAN, and financial records. Get a digitally-signed Audit Certificate in under 5 seconds — not 5 days.
+        </p>
+
+        <div class="hero-cta-row animate-fade-up hero-animate delay-300">
+          <a href="login.html" id="heroCtaBtn" class="btn btn-blue btn-lg">
+            Start Compliance Check →
+          </a>
+          <button id="demoBtn" class="btn btn-outline btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
+            </svg>
+            Watch Interactive Demo
+          </button>
+        </div>
+
+        <div class="hero-stats animate-fade-up hero-animate delay-400">
+          <div>
+            <div class="hero-stat-num">10,000+</div>
+            <div class="hero-stat-label">GeM Bids Verified</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">94.3%</div>
+            <div class="hero-stat-label">Compliance Accuracy</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.2s</div>
+            <div class="hero-stat-label">Avg. Scan Time</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column — Scorecard -->
+      <div class="animate-fade-up hero-animate delay-300 animate-float">
+        <div class="scorecard">
+          <div class="scorecard-header">
+            <div>
+              <p style="font-size:0.72rem; color:var(--slate-400); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.4rem;">Compliance Readiness</p>
+              <h3 style="font-size:1.1rem; font-weight:800; color:var(--navy-900);">Scorecard</h3>
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:flex-end;">
+              <span class="badge badge-blue">Gov-Tech</span>
+              <span class="badge badge-emerald">AI-Secured</span>
+            </div>
+          </div>
+
+          <div class="scorecard-gauge-section">
+            <div class="gauge-wrap">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <defs>
+                  <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%"   stop-color="#1E3A8A"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <circle class="gauge-bg"   cx="60" cy="60" r="50"/>
+                <circle class="gauge-fill" cx="60" cy="60" r="50" id="gaugeFill"/>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-pct">94%</span>
+                <span class="gauge-label">Excellent</span>
+              </div>
+            </div>
+            <span class="badge badge-emerald" style="margin-top:0.75rem;">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+              EXCELLENT Compliance
+            </span>
+          </div>
+
+          <div class="scorecard-verify">
+            <!-- Verification rows -->
+            <div class="verify-row" data-verify-id="pan" role="button" tabindex="0" aria-expanded="false">
+              <div class="verify-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="verify-info">
+                <div class="verify-name">PAN Card</div>
+                <div class="verify-status">✓ Verified</div>
+              </div>
+              <svg class="verify-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="verify-detail" id="detail-pan">
+              <strong>PAN Number:</strong> AABCS1429B &nbsp;|&nbsp; <strong>Entity:</strong> Sharma Tech Solutions Pvt. Ltd.<br/>
+              <strong>Type:</strong> Company PAN &nbsp;|&nbsp; <strong>Verified on:</strong> 15 Jan 2024 at 10:23 AM IST
+            </div>
+
+            <div class="verify-row" data-verify-id="gstin" role="button" tabindex="0" aria-expanded="false">
+              <div class="verify-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="verify-info">
+                <div class="verify-name">GSTIN Active</div>
+                <div class="verify-status">✓ Verified</div>
+              </div>
+              <svg class="verify-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="verify-detail" id="detail-gstin">
+              <strong>GSTIN:</strong> 07AABCS1429B1ZX &nbsp;|&nbsp; <strong>State:</strong> Delhi (07)<br/>
+              <strong>Status:</strong> Active &amp; Regular &nbsp;|&nbsp; <strong>Filing:</strong> Up to date (GSTR-3B)
+            </div>
+
+            <div class="verify-row" data-verify-id="udyam" role="button" tabindex="0" aria-expanded="false">
+              <div class="verify-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="verify-info">
+                <div class="verify-name">Udyam Registration</div>
+                <div class="verify-status">✓ Verified</div>
+              </div>
+              <svg class="verify-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="verify-detail" id="detail-udyam">
+              <strong>Udyam No.:</strong> UDYAM-DL-01-0023456 &nbsp;|&nbsp; <strong>Category:</strong> Micro Enterprise<br/>
+              <strong>Valid till:</strong> 31 March 2027 &nbsp;|&nbsp; <strong>EMD Exempt:</strong> Yes (MSME)
+            </div>
+
+            <div class="verify-row" data-verify-id="turnover" role="button" tabindex="0" aria-expanded="false">
+              <div class="verify-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="verify-info">
+                <div class="verify-name">Annual Turnover &gt; ₹50L</div>
+                <div class="verify-status">✓ Verified</div>
+              </div>
+              <svg class="verify-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="verify-detail" id="detail-turnover">
+              <strong>FY 2021-22:</strong> ₹62.0 L &nbsp;|&nbsp; <strong>FY 2022-23:</strong> ₹87.5 L &nbsp;|&nbsp; <strong>FY 2023-24:</strong> ₹1.14 Cr<br/>
+              <strong>3-Year Avg.:</strong> ₹87.8 L &nbsp;|&nbsp; <strong>Threshold Met:</strong> Yes
+            </div>
+          </div>
+
+          <div class="scorecard-footer">
+            <div class="scan-pulse"></div>
+            <span class="scan-chip">AI Compliance Scan: Completed in 4.2s</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ─────────────────────────────────────────────────────── -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-number">₹1,200 Cr+</div>
+        <div class="stat-label">GeM Bids Processed</div>
+      </div>
+      <div>
+        <div class="stat-number">430+</div>
+        <div class="stat-label">Government Departments</div>
+      </div>
+      <div>
+        <div class="stat-number">99.1%</div>
+        <div class="stat-label">Uptime SLA</div>
+      </div>
+      <div>
+        <div class="stat-number">ISO 27001</div>
+        <div class="stat-label">Certified Security</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ────────────────────────────────────────────────────── -->
+<section class="hiw-section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">How It Works</span>
+      <h2>From Bid Upload to Audit Certificate<br/>in 4 Simple Steps</h2>
+      <p>Click any step to see exactly what happens under the hood.</p>
+    </div>
+
+    <div class="hiw-stepper-wrap">
+      <div class="stepper" role="tablist" aria-label="Process steps">
+        <div class="step-item active" data-step="1" role="tab" aria-selected="true" tabindex="0">
+          <div class="step-circle">1</div>
+          <div class="step-label">Upload GeM Bid</div>
+        </div>
+        <div class="step-item" data-step="2" role="tab" aria-selected="false" tabindex="0">
+          <div class="step-circle">2</div>
+          <div class="step-label">AI Clause Extraction</div>
+        </div>
+        <div class="step-item" data-step="3" role="tab" aria-selected="false" tabindex="0">
+          <div class="step-circle">3</div>
+          <div class="step-label">KYC & Doc Guardrails</div>
+        </div>
+        <div class="step-item" data-step="4" role="tab" aria-selected="false" tabindex="0">
+          <div class="step-circle">4</div>
+          <div class="step-label">Download Certificate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-preview-box" id="stepPreview">
+      <!-- Filled by landing.js -->
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="register.html" class="btn btn-blue btn-lg">Get Started Free →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SMART GUARDRAILS ────────────────────────────────────────────────── -->
+<section class="guardrails-section" id="guardrails">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Smart Guardrails</span>
+      <h2>Built-In Compliance Safeguards<br/>for Every GeM Clause</h2>
+      <p>Click any guardrail to understand how it protects your bid from disqualification.</p>
+    </div>
+
+    <div class="guardrail-grid">
+
+      <div class="guardrail-card" tabindex="0" role="button">
+        <div class="guardrail-icon guardrail-icon-bg-blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>
+          </svg>
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">10-Box PAN & 15-Box GSTIN Auto-Sync</h4>
+        <p style="font-size:0.82rem; color:var(--slate-500); line-height:1.6;">Validates exact alphanumeric format, entity type match, and active status against GSTIN portal in real time.</p>
+        <div style="margin-top:0.75rem;"><span class="badge badge-blue">Format Validation</span></div>
+      </div>
+
+      <div class="guardrail-card" tabindex="0" role="button">
+        <div class="guardrail-icon guardrail-icon-bg-amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="M12 14h.01M12 18h.01"/>
+          </svg>
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">Document Expiry Gatekeeper</h4>
+        <p style="font-size:0.82rem; color:var(--slate-500); line-height:1.6;">Flags documents expiring within 30 days and blocks submission if any mandatory certificate is already expired.</p>
+        <div style="margin-top:0.75rem;"><span class="badge badge-amber">Expiry Alerts</span></div>
+      </div>
+
+      <div class="guardrail-card" tabindex="0" role="button">
+        <div class="guardrail-icon guardrail-icon-bg-emerald">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">3-Year FY Turnover Calculator</h4>
+        <p style="font-size:0.82rem; color:var(--slate-500); line-height:1.6;">Auto-computes 3-year average Annual Turnover from ITR data and checks it against each bid's minimum threshold.</p>
+        <div style="margin-top:0.75rem;"><span class="badge badge-emerald">Financial Check</span></div>
+      </div>
+
+      <div class="guardrail-card" tabindex="0" role="button">
+        <div class="guardrail-icon guardrail-icon-bg-purple">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">EMD Exemption Detector</h4>
+        <p style="font-size:0.82rem; color:var(--slate-500); line-height:1.6;">Identifies MSME / Startup / Khadi India entities eligible for EMD waiver and auto-applies the exemption clause.</p>
+        <div style="margin-top:0.75rem;"><span class="badge badge-slate" style="background:#EDE9FE; color:#7C3AED;">MSME Benefit</span></div>
+      </div>
+
+      <div class="guardrail-card" tabindex="0" role="button">
+        <div class="guardrail-icon guardrail-icon-bg-crimson">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">Multi-Bidder Conflict Matrix</h4>
+        <p style="font-size:0.82rem; color:var(--slate-500); line-height:1.6;">Detects linked-entity conflicts across consortium bids, common directors, or shared PAN numbers that violate GeM eligibility.</p>
+        <div style="margin-top:0.75rem;"><span class="badge badge-crimson">Conflict Detection</span></div>
+      </div>
+
+      <div class="guardrail-card" tabindex="0" role="button">
+        <div class="guardrail-icon guardrail-icon-bg-blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">Real-Time Clause Risk Scoring</h4>
+        <p style="font-size:0.82rem; color:var(--slate-500); line-height:1.6;">Each GeM clause is scored from 0–100. Red = disqualifier. Amber = risk. Green = pass. Full audit trail generated.</p>
+        <div style="margin-top:0.75rem;"><span class="badge badge-blue">AI Scoring</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOR BUYERS ──────────────────────────────────────────────────────── -->
+<section class="buyers-section" id="for-buyers">
+  <div class="container">
+    <div class="buyers-grid">
+      <div>
+        <span class="section-label" style="color:rgba(255,255,255,0.5);">For Procurement Officers</span>
+        <h2 style="color:white; font-size:clamp(1.6rem,3vw,2.25rem); margin:0.75rem 0 1rem;">Evaluate Vendor Bids<br/>with AI Confidence</h2>
+        <p style="color:rgba(255,255,255,0.65); margin-bottom:2rem; line-height:1.7;">Instantly cross-verify every vendor's compliance score, spot forged documents, and generate evaluation matrices — all from one dashboard.</p>
+        <a href="register.html" class="btn btn-outline-white btn-lg">Create Buyer Account →</a>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="buyer-feature">
+          <div class="buyer-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <h4 style="color:white; font-size:0.9rem; font-weight:700; margin-bottom:0.25rem;">Bulk Bid Verification</h4>
+            <p style="color:rgba(255,255,255,0.6); font-size:0.82rem; line-height:1.6;">Verify 50+ vendor bids simultaneously with parallel AI scanning.</p>
+          </div>
+        </div>
+        <div class="buyer-feature">
+          <div class="buyer-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h4 style="color:white; font-size:0.9rem; font-weight:700; margin-bottom:0.25rem;">Fraud & Forgery Detection</h4>
+            <p style="color:rgba(255,255,255,0.6); font-size:0.82rem; line-height:1.6;">AI flags tampered certificates, blacklisted GST numbers, and mismatched ITR data.</p>
+          </div>
+        </div>
+        <div class="buyer-feature">
+          <div class="buyer-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <div>
+            <h4 style="color:white; font-size:0.9rem; font-weight:700; margin-bottom:0.25rem;">Comparative Evaluation Matrix</h4>
+            <p style="color:rgba(255,255,255,0.6); font-size:0.82rem; line-height:1.6;">Side-by-side vendor scoring with clause-level breakdown for transparent L1 decisions.</p>
+          </div>
+        </div>
+        <div class="buyer-feature">
+          <div class="buyer-feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h4 style="color:white; font-size:0.9rem; font-weight:700; margin-bottom:0.25rem;">Ministry-Ready Audit Reports</h4>
+            <p style="color:rgba(255,255,255,0.6); font-size:0.82rem; line-height:1.6;">Download RTI-compliant reports accepted by CAG and Ministry procurement cells.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div style="width:30px; height:30px; background:linear-gradient(135deg,#1E3A8A,#3B82F6); border-radius:8px; display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span style="font-family:var(--font-display); font-weight:800; color:white; font-size:1.1rem;">BidCompAI</span>
+        </div>
+        <p>AI-Powered Integrated Bid Compliance Verification Platform for GeM Procurement. Trusted by 430+ Government departments across India.</p>
+      </div>
+      <div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#guardrails">Smart Guardrails</a>
+          <a href="index.html#how-it-works">How It Works</a>
+          <a href="index.html#for-buyers">For Buyers</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-links">
+          <h4>Account</h4>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+          <a href="bidder-dashboard.html">Bidder Dashboard</a>
+          <a href="buyer-dashboard.html">Buyer Dashboard</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">GeM Compliance Standards</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 BidCompAI. An AI-Powered GeM Compliance Platform. Supporting Digital India &amp; Make in India initiatives.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── DEMO SCAN MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-header">
+      <div>
+        <h3 id="demoModalTitle" style="font-size:1.1rem; font-weight:800;">Live AI Compliance Scan</h3>
+        <p style="font-size:0.8rem; color:var(--slate-500); margin-top:0.25rem;">Simulated GeM bid: Office Stationery — MoHFW Tender</p>
+      </div>
+      <button class="modal-close" id="demoModalClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Progress -->
+      <div class="progress-bar-wrap" style="margin-bottom:1.25rem;">
+        <div class="progress-bar" id="scanProgress" style="background:linear-gradient(90deg,var(--navy-700),var(--emerald-500)); width:0%;"></div>
+      </div>
+
+      <!-- Scan steps -->
+      <div style="display:flex; flex-direction:column; gap:0.25rem;">
+        <div class="scan-step" id="scan-step-1">
+          <div class="scan-dot"></div>
+          <span class="scan-step-label">Parsing GeM bid document</span>
+          <svg class="scan-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="scan-step" id="scan-step-2">
+          <div class="scan-dot"></div>
+          <span class="scan-step-label">Extracting compliance clauses (18 found)</span>
+          <svg class="scan-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="scan-step" id="scan-step-3">
+          <div class="scan-dot"></div>
+          <span class="scan-step-label">Cross-checking KYC documents</span>
+          <svg class="scan-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="scan-step" id="scan-step-4">
+          <div class="scan-dot"></div>
+          <span class="scan-step-label">Validating GSTIN &amp; PAN records</span>
+          <svg class="scan-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="scan-step" id="scan-step-5">
+          <div class="scan-dot"></div>
+          <span class="scan-step-label">Calculating EMD exemption eligibility</span>
+          <svg class="scan-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="scan-step" id="scan-step-6">
+          <div class="scan-dot"></div>
+          <span class="scan-step-label">Generating digitally-signed audit certificate</span>
+          <svg class="scan-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="scanResult" style="display:none; margin-top:1rem;">
+        <div class="alert alert-success">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <strong>Scan Complete!</strong> Score: <strong>94 / 100 — Excellent</strong><br/>
+            <span style="font-size:0.78rem;">17 clauses passed · 1 warning · 0 failures · Completed in <span id="scanTime">4.2</span>s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button id="demoScanBtn" class="btn btn-blue btn-full">
+        ▶ Run Compliance Scan
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

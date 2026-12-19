@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+|Bidder|
+start
+:1. Login / Register (JWT HTTP-Only Cookie);
+:2. Manage Company Profile & KYC\n(Name, Signatory, PAN, GSTIN, Udyam, IFSC, Turnover);
+:3. Upload PDF Document (Vault or GeM Tender PDF);
+if (Valid PDF & <=10MB, No /Encrypt?) then (no)
+  :Reject Upload (400 Guardrail Error);
+  end
+else (yes)
+  :4. Save PDF & Extract Text (server/uploads/ & pdf-parse, No OCR);
+  if (Vault Doc or Tender Audit?) then (Vault Doc)
+    :Check PAN/GSTIN & Expiry;
+    :Save VaultDoc (MongoDB);
+    end
+  else (Tender Audit)
+    if (Gemini AI Available?) then (yes)
+      :5a. Gemini AI Analysis (Clause JSON);
+    else (fallback)
+      :5b. Deterministic Rules Evaluation;
+    endif
+    repeat
+      :6. Compute Score (0-100) & Save AuditReport;
+    backward:Fix / Auto-Draft & Re-verify (v1 -> v2);
+    repeat while (Compliance Gaps Found?) is (yes)
+    -> no / ready;
+    :7. View / Print Audit Report;
+    stop
+  endif
+endif
+
+|Government Buyer|
+start
+:Buyer Login (Role-Based JWT Auth);
+:Access Buyer Dashboard (Procurement Overview);
+:Run Buyer Evaluation (Tender Evaluation Management);
+:Review Compliance Results (Inspect Audit & Evaluation Data);
+:Final Procurement Decision (Manual Officer Review);
+stop
+@enduml

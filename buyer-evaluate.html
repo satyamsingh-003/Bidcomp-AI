@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tender Evaluation Matrix — BidCompAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app-shell.css" />
+  <style>
+    /* ── Evaluation-specific styles ── */
+    .eval-tender-card {
+      background: linear-gradient(135deg, var(--navy-900), #0B1D4A);
+      border-radius: var(--radius-2xl);
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 2rem;
+      margin-bottom: 1.5rem; flex-wrap: wrap;
+      position: relative; overflow: hidden;
+    }
+    .eval-tender-card::before {
+      content: ''; position: absolute; top: -50px; right: -50px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(16,185,129,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .eval-bid-id { font-family: 'Courier New', monospace; font-size: 0.75rem; font-weight: 700; color: rgba(255,255,255,.5); margin-bottom: 0.3rem; }
+    .eval-title  { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: white; }
+    .eval-dept   { font-size: 0.8rem; color: rgba(255,255,255,.5); margin-top: 0.25rem; }
+    .eval-actions { display: flex; flex-direction: column; gap: 0.5rem; flex-shrink: 0; }
+
+    /* Matrix table */
+    .matrix-wrap { overflow-x: auto; }
+    .matrix-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .matrix-table th, .matrix-table td { border: 1px solid var(--slate-200); padding: 0; vertical-align: top; }
+    .matrix-table th { background: var(--slate-50); }
+
+    .matrix-req-col { width: 220px; }
+    .matrix-req-header { padding: 0.875rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); }
+    .matrix-req-cell   { padding: 0.75rem 1rem; font-size: 0.84rem; font-weight: 600; color: var(--navy-900); background: var(--white); border-right: 2px solid var(--slate-200); display: flex; align-items: center; gap: 0.5rem; min-height: 54px; }
+    .matrix-req-cell small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--slate-500); margin-top: 0.1rem; }
+
+    .bidder-col-header { text-align: center; padding: 1rem 0.75rem 0.75rem; }
+    .bidder-score-ring { width: 56px; height: 56px; position: relative; margin: 0 auto 0.5rem; }
+    .bidder-score-ring svg { transform: rotate(-90deg); }
+    .bidder-ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; }
+    .bidder-name  { font-size: 0.82rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.3rem; }
+    .bidder-type  { font-size: 0.7rem; color: var(--slate-400); margin-bottom: 0.5rem; }
+
+    .matrix-cell  { text-align: center; padding: 0.625rem 0.5rem; min-height: 54px; display: flex; align-items: center; justify-content: center; }
+    .cell-pass    { background: #ECFDF5; }
+    .cell-fail    { background: #FEF2F2; }
+    .cell-warn    { background: #FFFBEB; }
+    .cell-na      { background: var(--slate-50); }
+
+    .cell-tick { font-size: 0.75rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+    .cell-tick .pass-icon { color: var(--emerald-600); font-size: 0.95rem; }
+    .cell-tick .fail-icon { color: var(--crimson-600); font-size: 0.95rem; }
+    .cell-tick .warn-icon { color: var(--amber-600); font-size: 0.95rem; }
+    .cell-tick .cell-val  { font-size: 0.72rem; color: var(--slate-600); }
+    .cell-tick .cell-fail-reason { font-size: 0.68rem; color: var(--crimson-600); font-weight: 600; max-width: 100px; text-align: center; line-height: 1.3; }
+
+    .bidder-col-footer { text-align: center; padding: 0.875rem 0.75rem; border-top: 2px solid var(--slate-200); background: var(--white); }
+
+    /* Loading animation */
+    .batch-progress { display: none; flex-direction: column; gap: 0.75rem; }
+    .batch-progress.visible { display: flex; }
+    .batch-stage { display: flex; align-items: center; gap: 0.75rem; font-size: 0.84rem; }
+    .batch-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--slate-300); flex-shrink: 0; transition: background var(--transition-fast); }
+    .batch-stage.active .batch-dot { background: var(--navy-600); animation: pulseGlow 1s infinite; }
+    .batch-stage.done   .batch-dot { background: var(--emerald-500); }
+
+    /* New evaluation modal */
+    .new-eval-modal-box { background: var(--white); border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); width: 100%; max-width: 560px; transform: scale(.93) translateY(16px); transition: transform .4s var(--ease-out); overflow: hidden; max-height: 90vh; overflow-y: auto; }
+    .modal-backdrop.open .new-eval-modal-box { transform: scale(1) translateY(0); }
+  </style>
+</head>
+<body>
+<script src="js/api.js"></script><script src="js/state.js"></script>
+<script src="js/layout.js"></script>
+<script>renderAppShell('buyer-evaluate');</script>
+
+<div class="app-content-wide" style="max-width:1300px;">
+
+  <!-- Back -->
+  <div style="margin-bottom:1.25rem;">
+    <a href="buyer-dashboard.html" style="font-size:0.82rem;color:var(--slate-500);display:inline-flex;align-items:center;gap:0.4rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Buyer Dashboard
+    </a>
+  </div>
+
+  <!-- Tender summary banner -->
+  <div class="eval-tender-card" id="evalTenderCard">
+    <div style="flex:1;min-width:0;position:relative;z-index:1;">
+      <div class="eval-bid-id" id="evalBidId">GEM/2026/B/5489210</div>
+      <div class="eval-title" id="evalTitle">Enterprise IT Hardware &amp; Laptops — MeitY</div>
+      <div class="eval-dept" id="evalDept">Ministry of Electronics &amp; IT · IT Hardware &amp; Networking</div>
+      <div style="display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:white;" id="evalTotal">4</div>
+          <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);">Total Bidders</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--emerald-400);" id="evalQualified">2</div>
+          <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);">Qualified</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--crimson-400);" id="evalDisq">2</div>
+          <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);">Disqualified</div>
+        </div>
+      </div>
+    </div>
+    <div class="eval-actions" style="position:relative;z-index:1;">
+      <button class="btn btn-primary btn-sm" onclick="openNewEvalModal()" style="background:var(--navy-800);border-color:var(--navy-700);">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        + New Tender Evaluation
+      </button>
+      <button class="btn btn-outline-white btn-sm" onclick="exportMatrixCSV()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export CSV Matrix ↓
+      </button>
+    </div>
+  </div>
+
+  <!-- Matrix card -->
+  <div class="dash-table-card" style="margin-bottom:1.5rem;">
+    <div class="dash-table-header">
+      <span class="dash-table-title">Side-by-Side Qualification Comparison Matrix</span>
+      <span class="badge badge-blue" id="matrixBidCount">4 Bidders</span>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix-table" id="matrixTable">
+        <!-- Filled by JS -->
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ NEW EVALUATION MODAL ══════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="newEvalModal" role="dialog" aria-modal="true">
+  <div class="new-eval-modal-box">
+    <div class="modal-header" style="border-bottom:1px solid var(--slate-100);">
+      <div>
+        <h3 style="font-size:1rem;font-weight:800;">+ New Tender Evaluation</h3>
+        <p style="font-size:0.78rem;color:var(--slate-500);margin-top:0.2rem;">Enter a GeM Bid ID and add 2–4 bidder packages</p>
+      </div>
+      <button class="modal-close" onclick="closeNewEvalModal()" aria-label="Close">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="form-group">
+        <label class="form-label">GeM Bid ID</label>
+        <input type="text" class="form-input" id="newEvalBidId" placeholder="GEM/2026/B/5489210" value="GEM/2026/B/5489210" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tender Title</label>
+        <input type="text" class="form-input" id="newEvalTitle" placeholder="e.g. Enterprise IT Hardware & Laptops" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bidder Packages (CSV or one per line)</label>
+        <textarea class="form-input" id="newEvalBidders" rows="4"
+          placeholder="Apex Tech Solutions&#10;Nova Systems Pvt. Ltd.&#10;Zenith Traders & Co.&#10;Horizon Corporation"
+          style="resize:vertical;font-family:var(--font-body);"></textarea>
+        <span class="form-hint">Add 2–4 bidder company names. Or click Load Sample below.</span>
+      </div>
+
+      <button class="btn btn-outline btn-full" onclick="loadSampleBatch()">
+        ⚡ Load Sample 4-Bidder Batch
+      </button>
+
+      <!-- AI screening progress -->
+      <div class="batch-progress" id="batchProgress">
+        <div class="batch-stage" id="bs-1"><div class="batch-dot"></div><span>Parsing bidder registration data…</span></div>
+        <div class="batch-stage" id="bs-2"><div class="batch-dot"></div><span>Running PAN &amp; GSTIN cross-checks…</span></div>
+        <div class="batch-stage" id="bs-3"><div class="batch-dot"></div><span>Verifying ISO 9001 &amp; Udyam certificates…</span></div>
+        <div class="batch-stage" id="bs-4"><div class="batch-dot"></div><span>Calculating turnover eligibility…</span></div>
+        <div class="batch-stage" id="bs-5"><div class="batch-dot"></div><span>Generating comparison matrix…</span></div>
+      </div>
+
+      <div id="batchResult" style="display:none;"></div>
+    </div>
+    <div class="modal-footer" id="newEvalFooter">
+      <button class="btn btn-outline" onclick="closeNewEvalModal()">Cancel</button>
+      <button class="btn btn-blue" id="startBatchBtn" onclick="startBatchScreening()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Start AI Batch Screening
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<script src="js/buyer-page.js"></script>
+</body>
+</html>

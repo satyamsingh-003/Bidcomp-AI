@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam componentStyle uml2
+
+package "Frontend (Browser)" {
+  [Auth & Landing UI]
+  [Bidder Portal UI]
+  [Buyer & Certificate UI]
+  [api.js / layout.js / state.js] as ClientCore
+  [Auth & Landing UI] ..> ClientCore
+  [Bidder Portal UI] ..> ClientCore
+  [Buyer & Certificate UI] ..> ClientCore
+}
+
+package "Express.js Backend (:5000)" {
+  [Express Router (index.js)] as Router
+  [Auth & Upload Middleware] as MW
+  [Domain Controllers] as Ctrl
+  [geminiService + pdf-parse] as Engine
+  [Mongoose Models (5)] as Models
+  Router ..> MW
+  Router ..> Ctrl
+  MW ..> Engine
+  Ctrl ..> Engine
+  Ctrl ..> Models
+}
+
+package "External & Storage" {
+  [Google Gemini API] as Gemini
+  database "MongoDB Atlas" as Mongo
+  folder "server/uploads/" as Disk
+}
+
+ClientCore <--> Router : REST JSON / FormData
+Engine <--> Gemini : HTTPS
+Models <--> Mongo : Mongoose
+MW <--> Disk : PDF R/W
+@enduml

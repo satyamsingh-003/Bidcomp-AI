@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="960" viewBox="0 0 1480 960">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-open-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-open-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1480" height="960" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1480" height="60" fill="#F8FAFC"/>
+  <line x1="0" y1="60" x2="1480" y2="60" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="24" y="14" width="6" height="32" rx="3" fill="#1E3A8A"/>
+  <text x="40" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">BidCompAI — UML Activity Diagram</text>
+  <text x="40" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Bidder compliance verification workflow and Government Buyer evaluation workflow across role swimlanes</text>
+  <text x="1454" y="37" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">BidCompAI · GeM Compliance Platform</text>
+  <rect x="28" y="78" width="1062" height="802" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/><rect x="28" y="78" width="1062" height="34" fill="#1E3A8A"/><text x="559" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Bidder</text><rect x="1090" y="78" width="362" height="802" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/><rect x="1090" y="78" width="362" height="34" fill="#1D4ED8"/><text x="1271" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Government Buyer</text><circle cx="220" cy="142" r="10" fill="#0F172A"/><path d="M 220 152 L 220 174" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="90" y="175" width="260" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="220" y="197" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">1. Login / Register</text>
+      <text x="220" y="213" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">JWT HTTP-Only Cookie</text>
+    <path d="M 220 225 L 220 250" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="52" y="250" width="336" height="52" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="220" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">2. Manage Company Profile &amp; KYC</text>
+      <text x="220" y="289" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Name, Signatory, PAN, GSTIN, Udyam, IFSC, Turnover</text>
+    <path d="M 220 302 L 220 328" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="90" y="329" width="260" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="220" y="351" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">3. Upload PDF Document</text>
+      <text x="220" y="367" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Vault Certificate or GeM Tender PDF</text>
+    <path d="M 220 379 L 220 408" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <polygon points="220,410 328,448 220,486 112,448" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" filter="url(#sh)"/>
+      <text x="220" y="446" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Valid PDF &amp;</text>
+      <text x="220" y="460" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E3A8A">&lt;=10MB, No /Encrypt?</text>
+    <path d="M 328 448 L 368 448" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/><rect x="329.4" y="422.5" width="37.2" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="348" y="434" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">[No]</text>
+      <rect x="369" y="424" width="166" height="48" rx="18" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="452" y="445" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Reject Upload (400)</text>
+      <text x="452" y="461" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Guardrail Error</text>
+    <path d="M 452 472 L 452 504" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <circle cx="452" cy="516" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+      <line x1="444.5" y1="508.5" x2="459.5" y2="523.5" stroke="#0F172A" stroke-width="1.7"/>
+      <line x1="459.5" y1="508.5" x2="444.5" y2="523.5" stroke="#0F172A" stroke-width="1.7"/>
+    <path d="M 220 486 L 220 534" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/><rect x="222.25" y="500.5" width="43.5" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="244" y="512" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">[Yes]</text>
+      <rect x="80" y="535" width="280" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="220" y="557" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">4. Save PDF &amp; Extract Text</text>
+      <text x="220" y="573" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">server/uploads/ &amp; pdf-parse (No OCR)</text>
+    <path d="M 220 585 L 220 616" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <polygon points="220,618 328,656 220,694 112,656" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" filter="url(#sh)"/>
+      <text x="220" y="654" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Vault Doc or</text>
+      <text x="220" y="668" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E3A8A">Tender Audit?</text>
+    <path d="M 220 694 L 220 728" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/><rect x="217.35" y="700.5" width="81.3" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="258" y="712" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">[Vault Doc]</text>
+      <rect x="90" y="729" width="260" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="220" y="751" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Check PAN/GSTIN &amp; Expiry</text>
+      <text x="220" y="767" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Cross-doc match + validTill</text>
+    <path d="M 220 779 L 220 804" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="90" y="807" width="260" height="46" rx="18" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="220" y="827" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Save VaultDoc (MongoDB)</text>
+      <text x="220" y="843" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">verified / expiring / expired</text>
+    <path d="M 350 830 L 392 830" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <circle cx="405" cy="830" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+      <line x1="397.5" y1="822.5" x2="412.5" y2="837.5" stroke="#0F172A" stroke-width="1.7"/>
+      <line x1="412.5" y1="822.5" x2="397.5" y2="837.5" stroke="#0F172A" stroke-width="1.7"/>
+    <path d="M 328 656 L 420 656 L 420 568 L 554 568 L 554 148 L 780 148 L 780 174" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/><rect x="435.9" y="544.5" width="100.2" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="486" y="556" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">[Tender Audit]</text>
+      <polygon points="780,176 880,212 780,248 680,212" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" filter="url(#sh)"/>
+      <text x="780" y="210" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Gemini AI</text>
+      <text x="780" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E3A8A">Available?</text>
+    <path d="M 680 212 L 668 212 L 668 262" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arr-blue)"/><rect x="624.25" y="224.5" width="43.5" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="646" y="236" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2563EB">[Yes]</text>
+      <rect x="575" y="263" width="186" height="50" rx="18" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="668" y="285" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">5a. Gemini AI Analysis</text>
+      <text x="668" y="301" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Clause Analysis JSON</text>
+    <path d="M 880 212 L 902 212 L 902 262" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/><rect x="894.5" y="224.5" width="75" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="932" y="236" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">[Fallback]</text>
+      <rect x="807" y="263" width="190" height="50" rx="18" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="902" y="285" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">5b. Deterministic Rules</text>
+      <text x="902" y="301" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Rule-based Clause Eval</text>
+    <path d="M 668 313 L 668 344 L 780 344 L 780 368" fill="none" stroke="#1E3A8A" stroke-width="1.7"  /><path d="M 902 313 L 902 344 L 780 344 L 780 368" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="635" y="368" width="290" height="52" rx="18" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="780" y="391" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">6. Compute Score &amp; Save Report</text>
+      <text x="780" y="407" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Score (0-100) -&gt; AuditReport (MongoDB)</text>
+    <path d="M 780 420 L 780 466" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <polygon points="780,468 882,504 780,540 678,504" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" filter="url(#sh)"/>
+      <text x="780" y="502" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Compliance Gaps</text>
+      <text x="780" y="516" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E3A8A">Found?</text>
+    <path d="M 882 504 L 970 504 L 970 558" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arr-blue)"/><rect x="888.5" y="480.5" width="75" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="926" y="492" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2563EB">[Yes: Fix]</text>
+      <rect x="863" y="559" width="214" height="50" rx="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="970" y="581" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Fix / Auto-Draft &amp; Re-verify</text>
+      <text x="970" y="597" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Update AuditReport (v1 -&gt; v2)</text>
+    <path d="M 970 559 L 970 394 L 925 394" fill="none" stroke="#2563EB" stroke-width="1.7"  marker-end="url(#arr-blue)"/><rect x="974.8" y="456.5" width="62.4" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="1006" y="468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2563EB">Re-score</text><path d="M 780 540 L 780 650" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/><rect x="784.2" y="586.5" width="87.6" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="828" y="598" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">[No / Ready]</text>
+      <rect x="655" y="652" width="250" height="48" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="780" y="680.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">7. View / Print Audit Report</text>
+      
+    <path d="M 780 700 L 780 742" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <circle cx="780" cy="756" r="13" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+      <circle cx="780" cy="756" r="8" fill="#0F172A"/>
+    <circle cx="1271" cy="142" r="10" fill="#0F172A"/><path d="M 1271 152 L 1271 184" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="1146" y="186" width="250" height="48" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="1271" y="207" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Buyer Login</text>
+      <text x="1271" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Role-Based JWT Auth</text>
+    <path d="M 1271 234 L 1271 286" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="1141" y="287" width="260" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="1271" y="309" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Access Buyer Dashboard</text>
+      <text x="1271" y="325" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Procurement Overview</text>
+    <path d="M 1271 337 L 1271 390" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="1141" y="391" width="260" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="1271" y="413" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Run Buyer Evaluation</text>
+      <text x="1271" y="429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Tender Evaluation Management</text>
+    <path d="M 1271 441 L 1271 508" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="1141" y="509" width="260" height="50" rx="18" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="1271" y="531" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Review Compliance Results</text>
+      <text x="1271" y="547" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Inspect Audit &amp; Evaluation Data</text>
+    <path d="M 925 382 L 1062 382 L 1062 534 L 1141 534" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arr-blue)"/><rect x="1002.45" y="356.5" width="119.1" height="15.5" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="1062" y="368" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#2563EB">Audit Report Data</text><path d="M 1271 559 L 1271 636" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <rect x="1141" y="637" width="260" height="50" rx="18" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="1271" y="659" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Final Procurement Decision</text>
+      <text x="1271" y="675" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Manual Officer Review</text>
+    <path d="M 1271 687 L 1271 742" fill="none" stroke="#1E3A8A" stroke-width="1.7"  marker-end="url(#arr-navy)"/>
+      <circle cx="1271" cy="756" r="13" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+      <circle cx="1271" cy="756" r="8" fill="#0F172A"/>
+    <rect x="28" y="896" width="1424" height="46" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/><text x="740" y="924" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">UML Activity Notation: Filled Circle = Start   |   Diamond = Decision   |   Rounded Box = Action   |   Crossed Circle = Flow Final   |   Bullseye = Activity Final</text>
+</svg>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audit Report — BidCompAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app-shell.css" />
+  <link rel="stylesheet" href="css/result.css" />
+</head>
+<body>
+<script src="js/api.js"></script><script src="js/state.js"></script>
+<script src="js/layout.js"></script>
+<script>renderAppShell('audit-result');</script>
+<script src="js/declarations.js"></script>
+<script src="js/audit-result.js"></script>
+
+<!-- ══ PAGE CONTENT ══════════════════════════════════════════════════════ -->
+<div class="app-content-wide" style="max-width:1300px;">
+
+  <!-- Back + Audit Selector row -->
+  <div class="audit-selector-wrap">
+    <a href="bidder-dashboard.html" style="font-size:0.82rem;color:var(--slate-500);display:inline-flex;align-items:center;gap:0.4rem;white-space:nowrap;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Dashboard
+    </a>
+    <select class="audit-selector" id="auditSelector" aria-label="Select audit">
+      <option value="">Loading audits…</option>
+    </select>
+    <span class="badge badge-blue" style="white-space:nowrap;">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Compliance Scorecard
+    </span>
+  </div>
+
+  <!-- ══ SUMMARY BANNER ════════════════════════════════════════════════════ -->
+  <div class="result-banner">
+    <!-- Score ring -->
+    <div class="result-score-ring">
+      <svg viewBox="0 0 110 110" width="110" height="110">
+        <defs>
+          <linearGradient id="resultGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1E3A8A"/>
+            <stop offset="100%" stop-color="#10B981"/>
+          </linearGradient>
+        </defs>
+        <circle fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8" cx="55" cy="55" r="45"/>
+        <circle fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round"
+                cx="55" cy="55" r="45" id="resultRingCircle"/>
+      </svg>
+      <div class="result-score-center">
+        <div class="result-score-num" id="resultScoreNum">—</div>
+        <div class="result-score-pct">Score</div>
+      </div>
+    </div>
+
+    <!-- Meta -->
+    <div class="result-meta">
+      <div class="result-bid-id-row">
+        <div id="resultStatusBadge"></div>
+        <div id="versionBadgeWrap" style="position:relative;"></div>
+      </div>
+      <div class="result-title" id="resultBidTitle">Loading…</div>
+      <div class="result-dept" id="resultDept"></div>
+      <div style="font-size:0.75rem;color:rgba(255,255,255,.4);margin-bottom:0.875rem;" id="resultBidId"></div>
+      <div class="result-stats">
+        <div>
+          <div class="result-stat-num" style="color:var(--emerald-400);" id="rPassed">—</div>
+          <div class="result-stat-lbl">Passed</div>
+        </div>
+        <div>
+          <div class="result-stat-num" style="color:var(--amber-400);" id="rWarnings">—</div>
+          <div class="result-stat-lbl">Warnings</div>
+        </div>
+        <div>
+          <div class="result-stat-num" style="color:var(--crimson-400);" id="rFailed">—</div>
+          <div class="result-stat-lbl">Failed</div>
+        </div>
+        <div>
+          <div class="result-stat-num" style="color:white;" id="rIssues">—</div>
+          <div class="result-stat-lbl">Issues Total</div>
+        </div>
+        <div>
+          <div class="result-stat-num" style="color:white;" id="rClauses">—</div>
+          <div class="result-stat-lbl">Clauses</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="result-banner-actions">
+      <button class="btn btn-primary btn-sm"
+        style="background:var(--navy-800);border-color:var(--navy-700);"
+        onclick="openDeclarationsModal(0)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        ⚡ Auto-Draft Declarations
+      </button>
+      <button class="btn btn-outline-white btn-sm" onclick="goToReport()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download Report
+      </button>
+      <a href="bidder-audit-new.html" class="btn btn-outline-white btn-sm">New Audit</a>
+    </div>
+  </div>
+
+  <!-- ══ SPLIT WORKSPACE ════════════════════════════════════════════════════ -->
+  <div class="result-workspace">
+
+    <!-- ── LEFT: Clause Panel ───────────────────────────────────────────── -->
+    <div class="clause-panel">
+      <div class="clause-panel-header">
+        <!-- Search -->
+        <div class="clause-search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="clause-search" id="clauseSearch" placeholder="Search clauses…" />
+        </div>
+        <!-- Filter pills -->
+        <div class="clause-filter-pills">
+          <button class="filter-pill active" data-clause-filter="all">All Clauses</button>
+          <button class="filter-pill" data-clause-filter="fail">Failed / Action Required</button>
+          <button class="filter-pill" data-clause-filter="pass">Passed Only</button>
+          <button class="filter-pill" data-clause-filter="warn">Warnings</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.72rem;color:var(--slate-400);" id="clauseCountLabel"></span>
+          <span style="font-size:0.72rem;color:var(--slate-400);">Click a clause to highlight in PDF →</span>
+        </div>
+      </div>
+
+      <div class="clause-list-body" id="clauseListBody">
+        <!-- Filled by AuditResult.init() -->
+      </div>
+    </div>
+
+    <!-- ── RIGHT: PDF Viewer ─────────────────────────────────────────────── -->
+    <div class="pdf-panel">
+      <!-- Toolbar -->
+      <div class="pdf-toolbar">
+        <!-- Tabs -->
+        <div class="pdf-tab-row">
+          <button class="pdf-tab active" data-pdf-panel="pdfDocBody">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            GeM-Bid-5489210.pdf
+          </button>
+          <button class="pdf-tab" data-pdf-panel="vendorDocsBody">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Attached Vendor Docs
+          </button>
+        </div>
+
+        <!-- Zoom -->
+        <div class="pdf-zoom-controls">
+          <button class="zoom-btn" id="zoomOut">−</button>
+          <span class="zoom-level" id="zoomLabel">100%</span>
+          <button class="zoom-btn" id="zoomReset">↺</button>
+          <button class="zoom-btn" id="zoomIn">+</button>
+        </div>
+
+        <!-- Page nav -->
+        <div class="pdf-page-indicator">
+          <button class="page-nav-btn" id="pagePrev">‹</button>
+          <span>Page <strong id="pageNum">1</strong> of 4</span>
+          <button class="page-nav-btn" id="pageNext">›</button>
+        </div>
+      </div>
+
+      <!-- PDF document body -->
+      <div class="pdf-doc-body" id="pdfDocBody">
+        <!-- Floating ref badge -->
+        <div id="pdfRefBadge" style="display:none;position:sticky;top:0.75rem;z-index:10;text-align:right;pointer-events:none;">
+          <span style="background:var(--navy-900);color:white;font-family:var(--font-body);font-size:0.68rem;font-weight:700;padding:0.25rem 0.75rem;border-radius:999px;box-shadow:var(--shadow-md);"></span>
+        </div>
+
+        <!-- PAGE 1 -->
+        <div class="pdf-page active-page" id="pdf-page-1">
+          <div class="pdf-gov-header">
+            <h1>GOVERNMENT e-MARKETPLACE (GeM)</h1>
+            <p>Bid Document — IT Hardware Procurement</p>
+            <p style="margin-top:0.3rem;"><strong>GEM/2026/B/5489210</strong></p>
+          </div>
+
+          <div class="pdf-section-heading">1. GENERAL INFORMATION</div>
+          <p class="pdf-para">This tender is floated by the Ministry of Electronics and Information Technology (MeitY) for procurement of Enterprise IT Hardware & Laptops for central government offices.</p>
+
+          <div id="sec-identity" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 8.1 / 9.1 / 11.1</div>
+            <strong>1.4 Bidder Eligibility & Identity</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">All participating vendors must hold a valid GSTIN linked to the company PAN. The PAN must be a 10-character alphanumeric identifier matching the entity registered on GeM Seller Portal. GSTR-3B returns must be filed for the preceding 4 quarters.</p>
+          </div>
+
+          <table class="pdf-table">
+            <tr><th>Field</th><th>Requirement</th></tr>
+            <tr><td>GeM Bid ID</td><td>GEM/2026/B/5489210</td></tr>
+            <tr><td>Category</td><td>IT Hardware & Laptops</td></tr>
+            <tr><td>Department</td><td>Ministry of Electronics & IT (MeitY)</td></tr>
+            <tr><td>Bid End Date</td><td>As per GeM Portal</td></tr>
+            <tr><td>EMD Required</td><td>Nil (MSME Exemption Applicable)</td></tr>
+          </table>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="pdf-page" id="pdf-page-2">
+          <div class="pdf-gov-header">
+            <h1>Section 3 — Financial & Eligibility Criteria</h1>
+            <p>GEM/2026/B/5489210</p>
+          </div>
+
+          <div id="sec-turnover" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 3.1</div>
+            <strong>Clause 3.1 — Minimum Annual Turnover</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">The bidder must demonstrate a minimum average Annual Turnover of <strong>₹50 Lakhs (Rupees Fifty Lakhs)</strong> over the preceding three financial years (FY 2021-22, FY 2022-23, FY 2023-24), as certified by a Chartered Accountant. The CA Certificate / Audited Balance Sheet must be attached with the Technical Bid.</p>
+          </div>
+
+          <div id="sec-experience" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 5.1</div>
+            <strong>Clause 5.1 — Past Performance / Experience</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">Bidder must have a minimum of <strong>3 (three) years</strong> of experience in supply of similar IT Hardware items. Work Order copies or Purchase Orders from at least 2 (two) Government / PSU organizations to be submitted as proof.</p>
+          </div>
+
+          <div id="sec-iso" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 7.4</div>
+            <strong>Clause 7.4 — Quality Certification (ISO 9001)</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">The vendor must possess a valid <strong>ISO 9001:2015 Quality Management System Certificate</strong> issued by an accredited certification body. The certificate must remain valid beyond the GeM bid submission deadline. An expired certificate will result in automatic disqualification.</p>
+          </div>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div class="pdf-page" id="pdf-page-3">
+          <div class="pdf-gov-header">
+            <h1>Section 4–6 — Document Requirements & Declarations</h1>
+            <p>GEM/2026/B/5489210</p>
+          </div>
+
+          <div id="sec-oem" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 4.2</div>
+            <strong>Clause 4.2 — OEM Authorization Letter (Manufacturer Authorization Form)</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">For IT Hardware items (Laptops, Desktops, Servers), the bidder must submit a valid <strong>Manufacturer Authorization Form (MAF)</strong> from the Original Equipment Manufacturer (OEM) on OEM's official letterhead, authorizing the bidder to quote/supply their products on GeM. This document is <em>mandatory</em> and non-submission shall render the bid non-responsive.</p>
+          </div>
+
+          <div id="sec-mii" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 6.3</div>
+            <strong>Clause 6.3 — Make in India (MII) Class-I Local Supplier Declaration</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">As per Public Procurement (Preference to Make in India) Order 2017 (DPIIT), the bidder must submit a <strong>self-declaration certifying Class-I Local Supplier status</strong> (minimum 50% local content). The declaration must be on company letterhead with authorized signatory's wet signature and company seal. Failure to submit this declaration will result in disqualification from L1 price preference.</p>
+          </div>
+
+          <div id="sec-emd" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 12.3</div>
+            <strong>Clause 12.3 — Bid Security (EMD) / MSME Exemption</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">Micro and Small Enterprises (MSE) registered under the <strong>Udyam Registration Scheme</strong> are exempted from submission of Bid Security (EMD) under Rule 170 of GFR 2017. Such bidders must submit a valid Udyam Certificate along with an EMD Exemption Declaration.</p>
+          </div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div class="pdf-page" id="pdf-page-4">
+          <div class="pdf-gov-header">
+            <h1>Section 10 — Undertakings & Compliance Declarations</h1>
+            <p>GEM/2026/B/5489210</p>
+          </div>
+
+          <div id="sec-undertaking" class="pdf-clause-highlight">
+            <div class="pdf-ref-badge">Clause 10.2</div>
+            <strong>Clause 10.2 — Non-Blacklisting & Debarment Undertaking</strong>
+            <p class="pdf-para" style="margin:0.5rem 0 0;">The bidder must submit a <strong>Non-Blacklisting Undertaking</strong> declaring that neither the entity nor its directors/partners/proprietors are currently debarred or blacklisted by any Government Ministry, Department, PSU, or regulatory body. Any misrepresentation shall result in immediate disqualification and may attract criminal liability under IPC and Prevention of Corruption Act.</p>
+          </div>
+
+          <p class="pdf-para" style="margin-top:1.5rem;"><strong>Important Notice:</strong> All documents must be self-attested and uploaded on the GeM portal in PDF format, non-password protected, with a maximum file size of 10 MB per document. Scanned copies must be legible and clear.</p>
+
+          <table class="pdf-table" style="margin-top:1rem;">
+            <tr><th>Sr.</th><th>Document</th><th>Mandatory</th></tr>
+            <tr><td>1</td><td>GSTIN Certificate</td><td>Yes</td></tr>
+            <tr><td>2</td><td>PAN Card</td><td>Yes</td></tr>
+            <tr><td>3</td><td>Udyam MSME Certificate</td><td>Conditional (EMD)</td></tr>
+            <tr><td>4</td><td>CA Audited Turnover Sheet</td><td>Yes</td></tr>
+            <tr><td>5</td><td>ISO 9001:2015 Certificate</td><td>Yes</td></tr>
+            <tr><td>6</td><td>OEM Authorization (MAF)</td><td>Yes</td></tr>
+            <tr><td>7</td><td>MII Self-Declaration</td><td>Yes</td></tr>
+            <tr><td>8</td><td>Non-Blacklisting Undertaking</td><td>Yes</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Vendor Docs panel (hidden by default) -->
+      <div class="pdf-doc-body" id="vendorDocsBody" style="display:none;">
+        <div style="max-width:580px;margin:0 auto;">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--navy-900);margin-bottom:1rem;padding:0.75rem 1rem;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--slate-200);">
+            Attached Documents for this Audit
+          </div>
+          <div id="vendorDocsList" style="display:flex;flex-direction:column;gap:0.75rem;">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pdf-panel -->
+
+  </div><!-- /result-workspace -->
+
+</div><!-- /app-content-wide -->
+
+<!-- ══ FIX NOW MODAL ══════════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="fixModal" role="dialog" aria-modal="true">
+  <div class="fix-modal-box">
+    <div id="fixModalContent">
+      <!-- Filled dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- ══ DECLARATIONS MODAL ════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="declModal" role="dialog" aria-modal="true" aria-labelledby="declModalTitle">
+  <div class="decl-modal-box">
+    <div class="modal-header" style="border-bottom:1px solid var(--slate-100);">
+      <div>
+        <h3 id="declModalTitle" style="font-size:1rem;font-weight:800;">
+          ⚡ Auto-Drafted GeM Declarations
+        </h3>
+        <p style="font-size:0.78rem;color:var(--slate-500);margin-top:0.2rem;">
+          Auto-filled from your KYC profile — edit, copy, or download
+        </p>
+      </div>
+      <button class="modal-close" onclick="closeDeclarationsModal()" aria-label="Close">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Tabs -->
+      <div class="decl-tabs">
+        <button class="decl-tab active" id="decl-tab-0" onclick="switchDeclTab(0)">
+          🏭 MII Class-I Declaration
+        </button>
+        <button class="decl-tab" id="decl-tab-1" onclick="switchDeclTab(1)">
+          🛡️ Non-Blacklisting
+        </button>
+        <button class="decl-tab" id="decl-tab-2" onclick="switchDeclTab(2)">
+          💰 MSE EMD Exemption
+        </button>
+      </div>
+
+      <!-- Panel 0 — MII -->
+      <div class="decl-panel active" id="decl-panel-0">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+          <span class="badge badge-blue">Clause 6.3 Fix</span>
+          <span style="font-size:0.75rem;color:var(--slate-500);">Attaching this resolves the MII declaration clause</span>
+        </div>
+        <textarea class="decl-textarea" id="decl-text-0" spellcheck="false"></textarea>
+        <div class="decl-actions">
+          <button class="btn btn-outline btn-sm" onclick="copyDeclText()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Text
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="downloadDeclTxt()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download .TXT
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="printDeclPdf()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print PDF
+          </button>
+          <button class="btn btn-blue btn-sm" onclick="attachDeclToAudit()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Attach &amp; Fix Clause 6.3
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 1 — Non-Blacklisting -->
+      <div class="decl-panel" id="decl-panel-1">
+        <textarea class="decl-textarea" id="decl-text-1" spellcheck="false"></textarea>
+        <div class="decl-actions">
+          <button class="btn btn-outline btn-sm" onclick="copyDeclText()">Copy Text</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadDeclTxt()">Download .TXT</button>
+          <button class="btn btn-outline btn-sm" onclick="printDeclPdf()">Print PDF</button>
+          <button class="btn btn-blue btn-sm" onclick="attachDeclToAudit()">Attach to Audit</button>
+        </div>
+      </div>
+
+      <!-- Panel 2 — EMD -->
+      <div class="decl-panel" id="decl-panel-2">
+        <textarea class="decl-textarea" id="decl-text-2" spellcheck="false"></textarea>
+        <div class="decl-actions">
+          <button class="btn btn-outline btn-sm" onclick="copyDeclText()">Copy Text</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadDeclTxt()">Download .TXT</button>
+          <button class="btn btn-outline btn-sm" onclick="printDeclPdf()">Print PDF</button>
+          <button class="btn btn-blue btn-sm" onclick="attachDeclToAudit()">Attach to Audit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="js/audit-result-page.js"></script>
+</body>
+</html>

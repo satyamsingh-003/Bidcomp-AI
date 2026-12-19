@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor Bidder
+    participant FE as Frontend (audit-new / api.js)
+    participant BE as Express.js (auditController)
+    participant Auth as Auth MW (protect + requireRole)
+    participant Upload as Upload MW (multer + integrity)
+    participant PDF as pdf-parse
+    participant Gemini as Google Gemini API (gemini-1.5-flash)
+    participant DB as MongoDB Atlas
+
+    Bidder->>FE: 1. Select Tender PDF & Click Scan
+    FE->>BE: 2. POST /api/audits/run (FormData + bidcomp_token)
+    BE->>Auth: 3. Verify JWT & requireRole("bidder")
+    Auth-->>BE: 3a. Valid req.user
+    BE->>Upload: 4. multer.single("file") + validatePdfIntegrity()
+    Upload-->>BE: 4a. Saved to server/uploads/ (%PDF-, no /Encrypt)
+    BE->>PDF: 5. pdfParse(fileBuffer)
+    PDF-->>BE: 5a. Extracted bidText
+    BE->>DB: 6. CompanyProfile.findOne() & VaultDoc.find()
+    DB-->>BE: 6a. KYC Profile & Vault Docs
+
+    alt GEMINI_API_KEY valid & reachable
+        BE->>Gemini: 7. generateContent(prompt: bidText + KYC + Vault)
+        Gemini-->>BE: 7a. Structured 10-clause JSON & score
+    else Key missing or Gemini error
+        BE->>BE: 8. evaluateDeterministic() fallback scoring
+    end
+
+    BE->>DB: 9. AuditReport.create(score, clauses, versions[v1])
+    DB-->>BE: 9a. Persisted AuditReport (pre-save status)
+    BE-->>FE: 10. 201 Created { ok: true, audit, source }
+    FE-->>Bidder: 10a. Display Readiness Score & Compliance Gaps

@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+
+node "Client Web Browser" <<device>> {
+  artifact "11 HTML5 / CSS3 / JS Pages"
+  artifact "api.js + HTTP-Only Cookie (bidcomp_token)"
+}
+
+node "Node.js / Express.js Server (:5000)" <<executionEnvironment>> {
+  artifact "server/index.js (REST APIs + Static Serving)"
+  artifact "Middleware (auth.js, upload.js)"
+  artifact "Controllers + pdf-parse + geminiService.js"
+  artifact "Mongoose ODM v8.5"
+}
+
+folder "Local Server Storage (server/uploads/)" <<storage>> {
+  artifact "Timestamped PDF Files"
+}
+
+cloud "MongoDB Atlas" <<cloudDatabase>> {
+  database "users, companyprofiles, vaultdocs, auditreports, buyerevaluations"
+}
+
+cloud "Google Gemini API" <<externalService>> {
+  artifact "gemini-1.5-flash Endpoint"
+}
+
+"Client Web Browser" <--> "Node.js / Express.js Server (:5000)" : HTTP/HTTPS (JSON + FormData + Cookie)
+"Node.js / Express.js Server (:5000)" <--> "Local Server Storage (server/uploads/)" : Disk R/W
+"Node.js / Express.js Server (:5000)" <--> "MongoDB Atlas" : mongodb+srv:// (TLS, IPv4, DNS 8.8.8.8)
+"Node.js / Express.js Server (:5000)" <--> "Google Gemini API" : HTTPS (@google/generative-ai)
+@enduml

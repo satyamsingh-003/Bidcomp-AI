@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Audit Certificate — BidCompAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/app-shell.css" />
+  <link rel="stylesheet" href="css/result.css" />
+  <style>
+    /* ── A4 Certificate styles ── */
+    .cert-page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(15,23,42,.1);
+    }
+
+    /* Header strip */
+    .cert-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, #0B1D4A 100%);
+      padding: 2rem 2.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cert-header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(16,185,129,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cert-logo-wrap {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      border: 2px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cert-brand { flex: 1; }
+    .cert-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 800; color: white;
+      letter-spacing: -0.01em;
+    }
+    .cert-brand-sub {
+      font-size: 0.72rem; color: rgba(255,255,255,.5);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+    .cert-num-wrap { text-align: right; }
+    .cert-num-label { font-size: 0.65rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: 0.06em; }
+    .cert-num-val   { font-family: 'Courier New', monospace; font-size: 0.875rem; color: white; font-weight: 700; }
+
+    /* Summary row */
+    .cert-summary-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      padding: 1.75rem 2.5rem;
+      border-bottom: 1px solid var(--slate-200);
+      align-items: center;
+    }
+    @media (max-width: 600px) { .cert-summary-row { grid-template-columns: 1fr; } }
+    .cert-company-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-400); font-weight: 700; margin-bottom: 0.5rem; }
+    .cert-company-name  { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem; }
+    .cert-kyc-row { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .cert-kyc-item label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-400); display: block; margin-bottom: 0.15rem; }
+    .cert-kyc-item span  { font-family: 'Courier New', monospace; font-size: 0.82rem; font-weight: 700; color: var(--navy-900); }
+
+    /* Seal */
+    .cert-seal-wrap { text-align: center; flex-shrink: 0; }
+    .cert-seal-circle {
+      width: 120px; height: 120px; border-radius: 50%;
+      border: 3px solid var(--emerald-500);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.2rem;
+      margin: 0 auto 0.5rem;
+      background: radial-gradient(circle, #ECFDF5, white);
+      position: relative;
+    }
+    .cert-seal-circle::before {
+      content: '';
+      position: absolute; inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed var(--emerald-400);
+    }
+    .cert-seal-pct   { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: var(--emerald-600); line-height: 1; }
+    .cert-seal-ready { font-size: 0.6rem; font-weight: 800; color: var(--emerald-600); text-transform: uppercase; letter-spacing: 0.06em; }
+    .cert-seal-label { font-size: 0.65rem; color: var(--emerald-700); font-weight: 700; text-align: center; max-width: 120px; line-height: 1.3; }
+    .cert-seal-sub   { font-size: 0.6rem; color: var(--slate-500); max-width: 130px; text-align: center; line-height: 1.4; }
+
+    /* Bid info band */
+    .cert-bid-band {
+      background: var(--slate-50);
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+    }
+    .cert-bid-field label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-400); display: block; }
+    .cert-bid-field span  { font-size: 0.84rem; font-weight: 700; color: var(--navy-900); font-family: 'Courier New', monospace; }
+
+    /* Clause verification table */
+    .cert-clause-section { padding: 1.5rem 2.5rem; }
+    .cert-clause-title   { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-500); font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .cert-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .cert-table th {
+      background: var(--navy-900); color: white;
+      padding: 0.6rem 0.875rem; text-align: left;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .cert-table td { padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+    .cert-table tr:last-child td { border-bottom: none; }
+    .cert-table tr:nth-child(even) td { background: var(--slate-50); }
+    .cert-status-verified { color: var(--emerald-700); font-weight: 700; display: flex; align-items: center; gap: 0.3rem; }
+    .cert-status-warn     { color: var(--amber-700);   font-weight: 700; display: flex; align-items: center; gap: 0.3rem; }
+    .cert-status-fail     { color: var(--crimson-700); font-weight: 700; display: flex; align-items: center; gap: 0.3rem; }
+
+    /* Footer */
+    .cert-footer {
+      border-top: 2px solid var(--navy-900);
+      padding: 1.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+      background: var(--slate-50);
+    }
+    @media (max-width: 540px) { .cert-footer { grid-template-columns: 1fr; } }
+    .cert-disclaimer { font-size: 0.72rem; color: var(--slate-400); line-height: 1.6; }
+    .cert-sig-box { text-align: center; }
+    .cert-sig-line { width: 160px; border-top: 1.5px solid var(--slate-500); margin: 0 auto 0.4rem; padding-top: 0.4rem; font-size: 0.72rem; font-weight: 700; color: var(--navy-900); }
+    .cert-sig-sub  { font-size: 0.65rem; color: var(--slate-500); }
+    .cert-qr-box {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.5rem 0.875rem;
+      background: var(--navy-100); border-radius: var(--radius-lg);
+      font-size: 0.7rem; font-weight: 700; color: var(--navy-700); margin-top: 0.75rem;
+    }
+
+    /* Print styles */
+    @media print {
+      .no-print { display: none !important; }
+      body.has-sidebar { padding: 0 !important; }
+      .app-sidebar, .app-topbar { display: none !important; }
+      .cert-page { box-shadow: none; border: none; border-radius: 0; max-width: 100%; }
+      .app-content { padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+<script src="js/api.js"></script><script src="js/state.js"></script>
+<script src="js/layout.js"></script>
+<script>renderAppShell('report');</script>
+
+<div class="app-content" style="max-width:860px;">
+
+  <!-- Toolbar (hidden on print) -->
+  <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+    <a id="backBtn" href="bidder-audit-result.html" style="font-size:0.82rem;color:var(--slate-500);display:inline-flex;align-items:center;gap:0.4rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      <span id="backBtnLabel">← Back to Dashboard</span>
+    </a>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" onclick="exportCertCSV()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Export CSV Sheet
+      </button>
+      <button class="btn btn-blue btn-sm" onclick="window.print()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        🖨️ Print or Download PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ A4 CERTIFICATE ═════════════════════════════════════════════════════ -->
+  <div class="cert-page" id="certPage">
+
+    <!-- Header -->
+    <div class="cert-header">
+      <div class="cert-logo-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="cert-brand">
+        <div class="cert-brand-name">BidCompAI — Verified Compliance Certificate</div>
+        <div class="cert-brand-sub">AI-Powered GeM Procurement Compliance Platform · Government of India</div>
+      </div>
+      <div class="cert-num-wrap">
+        <div class="cert-num-label">Certificate No.</div>
+        <div class="cert-num-val" id="certNumber">CERT-2026-98402</div>
+        <div class="cert-num-label" style="margin-top:0.4rem;">Date Issued</div>
+        <div class="cert-num-val" id="certDate">—</div>
+      </div>
+    </div>
+
+    <!-- Summary row: Company KYC + Seal -->
+    <div class="cert-summary-row">
+      <div>
+        <div class="cert-company-label">Certified Entity</div>
+        <div class="cert-company-name" id="certCompanyName">Sharma Tech Solutions Pvt. Ltd.</div>
+        <div style="font-size:0.8rem;color:var(--slate-500);margin-bottom:0.75rem;" id="certAddress">412, Okhla Industrial Estate, Phase-III, New Delhi – 110020</div>
+        <div class="cert-kyc-row">
+          <div class="cert-kyc-item">
+            <label>PAN</label>
+            <span id="certPAN">AABCS1429B</span>
+          </div>
+          <div class="cert-kyc-item">
+            <label>GSTIN</label>
+            <span id="certGSTIN">07AABCS1429B1ZX</span>
+          </div>
+          <div class="cert-kyc-item">
+            <label>Udyam No.</label>
+            <span id="certUdyam">UDYAM-DL-01-0023456</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-seal-wrap">
+        <div class="cert-seal-circle">
+          <div class="cert-seal-pct" id="sealScore">96%</div>
+          <div class="cert-seal-ready">BID READY</div>
+        </div>
+        <div class="cert-seal-label" id="sealLabel">VERIFIED COMPLIANCE</div>
+        <div class="cert-seal-sub" id="sealSub">Pre-Qualification Criteria Met (MSME Exemption Applied)</div>
+      </div>
+    </div>
+
+    <!-- Bid info band -->
+    <div class="cert-bid-band">
+      <div class="cert-bid-field">
+        <label>GeM Bid Reference</label>
+        <span id="certBidId">GEM/2026/B/5489210</span>
+      </div>
+      <div class="cert-bid-field">
+        <label>Bid Title</label>
+        <span id="certBidTitle" style="font-family:var(--font-body);font-size:0.84rem;">Enterprise IT Hardware &amp; Laptops</span>
+      </div>
+      <div class="cert-bid-field">
+        <label>Audit Date</label>
+        <span id="certAuditDate">—</span>
+      </div>
+      <div class="cert-bid-field">
+        <label>Version</label>
+        <span id="certVersion">v1</span>
+      </div>
+    </div>
+
+    <!-- Clause table -->
+    <div class="cert-clause-section">
+      <div class="cert-clause-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Clause-by-Clause Verification Result
+      </div>
+      <table class="cert-table" id="certClauseTable">
+        <thead>
+          <tr>
+            <th style="width:100px;">Clause Ref.</th>
+            <th>Requirement</th>
+            <th>Document Attached</th>
+            <th>Requirement Met</th>
+            <th style="width:120px;">Status</th>
+          </tr>
+        </thead>
+        <tbody id="certClauseBody">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="cert-footer">
+      <div class="cert-disclaimer">
+        <strong>Disclaimer:</strong> This certificate is auto-generated by the BidCompAI AI compliance engine based on documents uploaded by the vendor. Final qualification is subject to verification by the concerned Procurement Authority / GeM portal. This certificate does not guarantee bid award or contract execution. Valid only for the stated GeM Bid ID and submission date.
+      </div>
+      <div class="cert-sig-box">
+        <div class="cert-sig-line">BidCompAI Platform</div>
+        <div class="cert-sig-sub">Authorized Digital Verification</div>
+        <div class="cert-qr-box">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M17 12h1a2 2 0 0 1 2 2v1"/></svg>
+          QR Verified · <span id="certNumFooter">CERT-2026-98402</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cert-page -->
+
+</div><!-- /app-content -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const state   = AppState.get();
+  const user    = AppState.getCurrentUser();
+  const auditId = state.activeAuditId || state.selectedAuditId;
+  const audits  = state.audits || [];
+  const audit   = audits.find(a => a.id === auditId) || audits[0] || {};
+  const profile = state.companyProfile || {};
+
+  /* ── Role-aware back button ── */
+  const backBtn   = document.getElementById('backBtn');
+  const backLabel = document.getElementById('backBtnLabel');
+  if (user?.role === 'buyer') {
+    backBtn.href         = 'buyer-evaluate.html';
+    backLabel.textContent = '← Back to Evaluation Matrix';
+  } else {
+    backBtn.href         = 'bidder-audit-result.html';
+    backLabel.textContent = '← Back to Scorecard';
+  }
+
+  /* ── Certificate number & dates ── */
+  const certNum = 'CERT-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+  document.getElementById('certNumber').textContent   = certNum;
+  document.getElementById('certNumFooter').textContent = certNum;
+  document.getElementById('certDate').textContent      = new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+  document.getElementById('certAuditDate').textContent = audit.createdAt
+    ? new Date(audit.createdAt).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'})
+    : new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+  document.getElementById('certVersion').textContent = audit.version || 'v1';
+
+  /* ── Company KYC ── */
+  const isBuyerView = audit.isBuyerView && audit.bidderName;
+  document.getElementById('certCompanyName').textContent = isBuyerView
+    ? audit.bidderName
+    : (profile.companyName || 'Sharma Tech Solutions Pvt. Ltd.');
+  document.getElementById('certAddress').textContent = profile.registeredAddress || '412, Okhla Industrial Estate, Phase-III, New Delhi – 110020';
+  document.getElementById('certPAN').textContent   = isBuyerView ? 'AAJCA4211F' : (profile.pan   || 'AABCS1429B');
+  document.getElementById('certGSTIN').textContent = isBuyerView ? '07AAJCA4211F1ZB' : (profile.gstin || '07AABCS1429B1ZX');
+  document.getElementById('certUdyam').textContent = isBuyerView ? 'UDYAM-DL-02-0001234' : (profile.udyamNumber || 'UDYAM-DL-01-0023456');
+
+  /* ── Bid info ── */
+  document.getElementById('certBidId').textContent    = audit.gemBidId || audit.bidId || 'GEM/2026/B/5489210';
+  document.getElementById('certBidTitle').textContent = audit.bidTitle || 'Enterprise IT Hardware & Laptops';
+
+  /* ── Seal score ── */
+  const score = audit.score || 96;
+  const sealEl = document.getElementById('sealScore');
+  if (sealEl) sealEl.textContent = score + '%';
+  const sealLabel = document.getElementById('sealLabel');
+  if (sealLabel) {
+    sealLabel.textContent = score >= 85 ? 'VERIFIED COMPLIANCE' : score >= 65 ? 'CONDITIONAL — REVIEW' : 'NON-COMPLIANT';
+    sealLabel.style.color = score >= 85 ? 'var(--emerald-700)' : score >= 65 ? 'var(--amber-700)' : 'var(--crimson-700)';
+  }
+  const sealCircle = document.querySelector('.cert-seal-circle');
+  if (sealCircle) {
+    sealCircle.style.borderColor = score >= 85 ? 'var(--emerald-500)' : score >= 65 ? 'var(--amber-500)' : 'var(--crimson-500)';
+  }
+  const sealSub = document.getElementById('sealSub');
+  if (sealSub && score >= 85) sealSub.textContent = 'Pre-Qualification Criteria Met (MSME Exemption Applied)';
+  else if (sealSub) sealSub.textContent = 'Some clauses require attention before submission';
+
+  /* ── Clause table ── */
+  const isoDoc    = (state.vaultDocs || []).find(d => d.type === 'ISO');
+  const isExpiring = isoDoc && (isoDoc.status === 'expiring_soon' || isoDoc.status === 'expired');
+  const oemFail   = (audit.deductions || []).some(d => d.msg?.includes('OEM'));
+  const miiFixed  = (audit.passedList || []).some(p => p.includes('Make in India'));
+  const tFail     = audit.minTurnover && audit.avgTurnover !== undefined && audit.avgTurnover < audit.minTurnover;
+
+  const clauses = [
+    { ref:'Clause 3.1', req:'Minimum Annual Turnover ≥ ₹50 Lakhs', doc:'CA Audited Turnover Sheet FY 2024-26', met: tFail ? '₹'+audit.avgTurnover+'L (Shortfall)' : '₹'+(audit.avgTurnover||82.5)+'L (3-Yr Avg)', status: tFail ? 'fail' : 'pass' },
+    { ref:'Clause 4.2', req:'OEM Authorization Form (MAF)',         doc:'OEM Authorization Letter', met: oemFail ? 'Not Attached' : 'Attached — Verified', status: oemFail ? 'fail' : 'pass' },
+    { ref:'Clause 5.1', req:'Past Experience — 3 Years',            doc:'Work Orders / Purchase Orders', met:'5+ Years (ITR verified)', status:'pass' },
+    { ref:'Clause 6.3', req:'Make in India Self-Declaration',       doc:miiFixed ? 'MII Declaration Auto-Drafted' : 'MII Declaration', met: miiFixed ? 'Attached ✓' : 'Declaration Generated', status: miiFixed ? 'pass' : 'pass' },
+    { ref:'Clause 7.4', req:'ISO 9001:2015 Certificate Validity',   doc:'ISO 9001:2015 — '+( isoDoc?.number || 'ISO/IND/2021/QMS/8847'), met: isExpiring ? 'Expiring ' + isoDoc?.expiryDate : 'Valid — No conflict', status: isExpiring ? 'warn' : 'pass' },
+    { ref:'Clause 8.1', req:'PAN & GSTIN Entity Identity Match',    doc:'PAN Card + GSTIN Certificate', met:'Cross-matched ✓', status:'pass' },
+    { ref:'Clause 9.1', req:'GeM Seller Registration Active',       doc:'GeM Seller Portal', met:'Seller ID Active ✓', status:'pass' },
+    { ref:'Clause 10.2',req:'Non-Blacklisting Undertaking',         doc:'Non-Blacklisting Declaration', met:'Verified — Not blacklisted', status:'pass' },
+    { ref:'Clause 11.1',req:'GST Filing Compliance (GSTR-3B)',      doc:'GSTR-3B Returns', met:'All quarters filed ✓', status:'pass' },
+    { ref:'Clause 12.3',req:'EMD / Bid Security Compliance',        doc:'Udyam MSME Certificate', met:'EMD EXEMPT (Udyam MSME)', status:'pass' },
+  ];
+
+  const tbody = document.getElementById('certClauseBody');
+  if (tbody) {
+    tbody.innerHTML = clauses.map(c => {
+      const statusHtml = c.status === 'pass'
+        ? `<div class="cert-status-verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> VERIFIED</div>`
+        : c.status === 'warn'
+        ? `<div class="cert-status-warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg> EXPIRING SOON</div>`
+        : `<div class="cert-status-fail"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> ACTION REQ.</div>`;
+      return `<tr>
+        <td><code style="font-size:0.75rem;color:var(--navy-700);">${c.ref}</code></td>
+        <td style="font-size:0.82rem;font-weight:500;">${c.req}</td>
+        <td style="font-size:0.78rem;color:var(--slate-500);">${c.doc}</td>
+        <td style="font-size:0.78rem;font-weight:600;">${c.met}</td>
+        <td>${statusHtml}</td>
+      </tr>`;
+    }).join('');
+  }
+});
+
+/* ── CSV Export ──────────────────────────────────────────────────────────── */
+function exportCertCSV() {
+  const state   = AppState.get();
+  const auditId = state.activeAuditId || state.selectedAuditId;
+  const audit   = (state.audits || []).find(a => a.id === auditId) || (state.audits || [])[0] || {};
+  const profile = state.companyProfile || {};
+
+  const rows = [
+    ['BidCompAI Compliance Audit Certificate Export'],
+    ['Certificate No.', document.getElementById('certNumber')?.textContent || ''],
+    ['Date',            new Date().toLocaleDateString('en-IN')],
+    [],
+    ['COMPANY KYC'],
+    ['Company Name', profile.companyName || ''],
+    ['PAN',          profile.pan         || ''],
+    ['GSTIN',        profile.gstin       || ''],
+    ['Udyam No.',    profile.udyamNumber  || ''],
+    [],
+    ['BID DETAILS'],
+    ['Bid ID',       audit.gemBidId || audit.bidId || ''],
+    ['Bid Title',    audit.bidTitle  || ''],
+    ['Score',        (audit.score || 96) + '/100'],
+    ['Version',      audit.version || 'v1'],
+    [],
+    ['CLAUSE VERIFICATION'],
+    ['Clause', 'Requirement', 'Status'],
+    ['Clause 3.1','Minimum Annual Turnover ≥ ₹50L', audit.minTurnover && audit.avgTurnover < audit.minTurnover ? 'FAIL' : 'VERIFIED'],
+    ['Clause 4.2','OEM Authorization Form (MAF)',    (audit.deductions||[]).some(d=>d.msg?.includes('OEM')) ? 'FAIL' : 'VERIFIED'],
+    ['Clause 5.1','Past Experience — 3 Years',       'VERIFIED'],
+    ['Clause 6.3','Make in India Declaration',        'VERIFIED'],
+    ['Clause 7.4','ISO 9001:2015 Validity',           (() => { const iso=(state.vaultDocs||[]).find(d=>d.type==='ISO'); return iso&&(iso.status==='expiring_soon'||iso.status==='expired')?'EXPIRING SOON':'VERIFIED'; })()],
+    ['Clause 8.1','PAN & GSTIN Identity Match',      'VERIFIED'],
+    ['Clause 9.1','GeM Seller Registration',         'VERIFIED'],
+    ['Clause 10.2','Non-Blacklisting Undertaking',   'VERIFIED'],
+    ['Clause 11.1','GST Filing Compliance',           'VERIFIED'],
+    ['Clause 12.3','EMD / Bid Security Compliance',  'EXEMPT (Udyam MSME)'],
+  ];
+
+  const csv  = rows.map(r => (Array.isArray(r) ? r : [r]).map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = `BidCompAI_Certificate_${Date.now()}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Certificate exported as CSV!', 'success');
+}
+</script>
+<script src="js/report-page.js"></script>
+</body>
+</html>

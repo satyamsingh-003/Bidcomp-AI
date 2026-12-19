@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1090" viewBox="0 0 1680 1090">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-open-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-open-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-open-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-open-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-open-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-open-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-open-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- Crow's foot: One and only one (||) -->
+    <marker id="cf-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="16" markerHeight="14" orient="auto-start-reverse">
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+    </marker>
+    <!-- Crow's foot: Zero or many (o<) -->
+    <marker id="cf-many-opt" viewBox="0 0 22 14" refX="20" refY="7" markerWidth="20" markerHeight="14" orient="auto-start-reverse">
+      <circle cx="6" cy="7" r="3.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+      <line x1="12" y1="7" x2="20" y2="2" stroke="#1E3A8A" stroke-width="1.8"/>
+      <line x1="12" y1="7" x2="20" y2="7" stroke="#1E3A8A" stroke-width="1.8"/>
+      <line x1="12" y1="7" x2="20" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+    </marker>
+    <!-- Crow's foot: Zero or one (o|) -->
+    <marker id="cf-one-opt" viewBox="0 0 20 14" refX="18" refY="7" markerWidth="18" markerHeight="14" orient="auto-start-reverse">
+      <circle cx="6" cy="7" r="3.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+      <line x1="14" y1="2" x2="14" y2="12" stroke="#1E3A8A" stroke-width="1.8"/>
+    </marker>
+    <!-- UML Triangle (hollow) -->
+    <marker id="uml-inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+    </marker>
+    <!-- UML Diamond (filled composition) -->
+    <marker id="uml-comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1 L 15 6 L 8 11 z" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1.2"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter></defs>
+  <rect width="1680" height="1090" fill="#FFFFFF"/>
+  <!-- Header Banner -->
+  <rect x="0" y="0" width="1680" height="64" fill="#F8FAFC"/>
+  <line x1="0" y1="64" x2="1680" y2="64" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="24" y="16" width="6" height="32" rx="3" fill="#1E3A8A"/>
+  <text x="42" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">BidCompAI — Data Flow Diagram (Level 1)</text>
+  <text x="42" y="53" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Standard numbered processes (1.0–7.0), verified data stores (D1–D6), and process-mediated external entity flows</text>
+  <text x="1652" y="41" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A8A">BidCompAI · GeM Bid Compliance Platform</text>
+  
+      <rect x="34" y="120" width="185" height="106" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <rect x="34" y="120" width="185" height="28" fill="#1E3A8A"/>
+      <text x="126.5" y="138.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">External Entity</text>
+      <text x="126.5" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">BIDDER</text>
+      <text x="126.5" y="196" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">(Vendor / MSME)</text>
+    
+      <rect x="1440" y="295" width="195" height="102" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#shadow)"/>
+      <rect x="1440" y="295" width="195" height="28" fill="#2563EB"/>
+      <text x="1537.5" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">External Entity</text>
+      <text x="1537.5" y="351" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">GEMINI AI API</text>
+      <text x="1537.5" y="371" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">(Gemini 2.5 Flash)</text>
+    
+      <rect x="1440" y="755" width="195" height="106" fill="#ECFDF5" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+      <rect x="1440" y="755" width="195" height="28" fill="#059669"/>
+      <text x="1537.5" y="773.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">External Entity</text>
+      <text x="1537.5" y="811" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">GOVERNMENT BUYER</text>
+      <text x="1537.5" y="831" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">(Procurement Officer)</text>
+    
+      <rect x="315" y="92" width="280" height="78" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="331" y1="119" x2="579" y2="119" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="455" y="111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">1.0</text>
+      <text x="455" y="139" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">User Authentication &amp; Role Mgmt</text>
+      <text x="455" y="157" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">authController + JWT + bcryptjs</text>
+    
+      <rect x="315" y="232" width="280" height="78" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="331" y1="259" x2="579" y2="259" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="455" y="251" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">2.0</text>
+      <text x="455" y="279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Bidder Profile &amp; KYC Mgmt</text>
+      <text x="455" y="297" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">PAN, GSTIN &amp; IFSC Validation</text>
+    
+      <rect x="315" y="382" width="280" height="78" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="331" y1="409" x2="579" y2="409" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="455" y="401" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">3.0</text>
+      <text x="455" y="429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Document Upload &amp; Validation</text>
+      <text x="455" y="447" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Multer + %PDF- + /Encrypt Check</text>
+    
+      <rect x="745" y="305" width="290" height="82" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="761" y1="332" x2="1019" y2="332" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="890" y="324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">4.0</text>
+      <text x="890" y="352" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">PDF Extraction &amp; Gemini AI</text>
+      <text x="890" y="370" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">pdf-parse + Gemini AI Clause Analysis</text>
+    
+      <rect x="745" y="470" width="290" height="82" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="761" y1="497" x2="1019" y2="497" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="890" y="489" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">5.0</text>
+      <text x="890" y="517" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Compliance Analysis &amp; Scoring</text>
+      <text x="890" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">KYC &amp; Vault Match + Score (0-100)</text>
+    
+      <rect x="745" y="645" width="290" height="82" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="761" y1="672" x2="1019" y2="672" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="890" y="664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">6.0</text>
+      <text x="890" y="692" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Audit Report &amp; Re-Verification</text>
+      <text x="890" y="710" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">AuditReport Storage &amp; v1-&gt;v2 Loop</text>
+    
+      <rect x="745" y="815" width="290" height="82" rx="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2" filter="url(#shadow)"/>
+      <line x1="761" y1="842" x2="1019" y2="842" stroke="#93C5FD" stroke-width="1.4"/>
+      <text x="890" y="834" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">7.0</text>
+      <text x="890" y="862" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Buyer Evaluation</text>
+      <text x="890" y="880" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Tender Evaluation Management</text>
+    
+      <rect x="1165" y="134" width="215" height="46" fill="#ECFDF5" stroke="none" filter="url(#shadow)"/>
+      <path d="M 1380 134 H 1165 V 180 H 1380" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="1207" y1="134" x2="1207" y2="180" stroke="#059669" stroke-width="1.6"/>
+      <text x="1186" y="161.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">D1</text>
+      <text x="1219" y="161.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">User (MongoDB)</text>
+    
+      <rect x="1165" y="226" width="215" height="46" fill="#ECFDF5" stroke="none" filter="url(#shadow)"/>
+      <path d="M 1380 226 H 1165 V 272 H 1380" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="1207" y1="226" x2="1207" y2="272" stroke="#059669" stroke-width="1.6"/>
+      <text x="1186" y="253.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">D2</text>
+      <text x="1219" y="253.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">CompanyProfile</text>
+    
+      <rect x="1165" y="488" width="215" height="46" fill="#ECFDF5" stroke="none" filter="url(#shadow)"/>
+      <path d="M 1380 488 H 1165 V 534 H 1380" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="1207" y1="488" x2="1207" y2="534" stroke="#059669" stroke-width="1.6"/>
+      <text x="1186" y="515.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">D3</text>
+      <text x="1219" y="515.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">VaultDoc</text>
+    
+      <rect x="1165" y="663" width="215" height="46" fill="#ECFDF5" stroke="none" filter="url(#shadow)"/>
+      <path d="M 1380 663 H 1165 V 709 H 1380" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="1207" y1="663" x2="1207" y2="709" stroke="#059669" stroke-width="1.6"/>
+      <text x="1186" y="690.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">D4</text>
+      <text x="1219" y="690.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">AuditReport</text>
+    
+      <rect x="1165" y="833" width="215" height="46" fill="#ECFDF5" stroke="none" filter="url(#shadow)"/>
+      <path d="M 1380 833 H 1165 V 879 H 1380" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="1207" y1="833" x2="1207" y2="879" stroke="#059669" stroke-width="1.6"/>
+      <text x="1186" y="860.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">D5</text>
+      <text x="1219" y="860.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">BuyerEvaluation</text>
+    
+      <rect x="322" y="536" width="266" height="46" fill="#ECFDF5" stroke="none" filter="url(#shadow)"/>
+      <path d="M 588 536 H 322 V 582 H 588" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <line x1="364" y1="536" x2="364" y2="582" stroke="#059669" stroke-width="1.6"/>
+      <text x="343" y="563.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#065F46">D6</text>
+      <text x="376" y="563.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Local PDF Storage (uploads/)</text>
+    <path d="M 219 134 L 315 134" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="207.1" y="111" width="119.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="267" y="122" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Credentials &amp; Role</text><path d="M 219 178 L 267 178 L 267 271 L 315 271" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="228.45" y="213" width="77.1" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="267" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Company KYC</text><path d="M 172 226 L 172 421 L 315 421" fill="none" stroke="#2563EB" stroke-width="1.6"   marker-end="url(#arr-blue)"/><rect x="166.85000000000002" y="339" width="150.29999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="242" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">Vault PDFs &amp; Tender PDF</text><path d="M 128 226 L 128 672 L 745 672" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="314.1" y="649" width="241.79999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="435" y="660" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Audit, Re-verify &amp; Declaration Request</text><path d="M 745 700 L 84 700 L 84 226" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="338.5" y="705" width="193" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="435" y="716" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Audit Report &amp; Readiness Score</text><path d="M 595 144 L 1165 144" fill="none" stroke="#059669" stroke-width="1.6"  marker-start="url(#arr-green)" marker-end="url(#arr-green)"/><rect x="807.9" y="121" width="144.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="880" y="132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Read/Write User &amp; Hash</text><path d="M 520 232 L 520 176 L 1165 176" fill="none" stroke="#475569" stroke-width="1.6"   marker-end="url(#arr-slate)"/><rect x="801.8" y="181" width="156.39999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="880" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Update isProfileComplete</text><path d="M 595 258 L 1165 258" fill="none" stroke="#059669" stroke-width="1.6"  marker-start="url(#arr-green)" marker-end="url(#arr-green)"/><rect x="807.9" y="234" width="144.2" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="880" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Read/Write KYC Profile</text><path d="M 455 460 L 455 536" fill="none" stroke="#475569" stroke-width="1.6"   marker-end="url(#arr-slate)"/><rect x="458.1" y="489" width="119.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="518" y="500" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Save Validated PDF</text><path d="M 595 408 L 625 408 L 625 286 L 595 286" fill="none" stroke="#D97706" stroke-width="1.6"   marker-end="url(#arr-amber)"/><rect x="581.25" y="363" width="101.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="632" y="374" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#D97706">KYC Match Check</text><path d="M 595 434 L 642 434 L 642 594 L 1272 594 L 1272 534" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="652.45" y="599" width="199.1" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="752" y="610" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Save VaultDoc Metadata &amp; Expiry</text><path d="M 588 559 L 680 559 L 680 346 L 745 346" fill="none" stroke="#2563EB" stroke-width="1.6"   marker-end="url(#arr-blue)"/><rect x="612" y="321" width="132" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="678" y="332" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">Read PDF (pdf-parse)</text><path d="M 1035 334 L 1440 334" fill="none" stroke="#2563EB" stroke-width="1.6"   marker-end="url(#arr-blue)"/><rect x="1195.1" y="311" width="119.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1255" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">Extracted PDF Text</text><path d="M 1440 360 L 1035 360" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="1189" y="365" width="132" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1255" y="376" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Clause Analysis JSON</text><path d="M 845 387 L 845 470" fill="none" stroke="#2563EB" stroke-width="1.6"   marker-end="url(#arr-blue)"/><rect x="688.75" y="419" width="162.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="770" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563EB">Extracted Clauses &amp; Rules</text><path d="M 1185 272 L 1185 288 L 1085 288 L 1085 424 L 990 424 L 990 470" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="999.45" y="401" width="77.1" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1038" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">KYC Profile</text><path d="M 1165 511 L 1035 511" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="1064.5" y="488" width="71" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1100" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Vault Docs</text><path d="M 890 552 L 890 645" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="885.7" y="569" width="168.6" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="970" y="580" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Compliance Score &amp; Results</text><path d="M 1035 686 L 1165 686" fill="none" stroke="#059669" stroke-width="1.6"  marker-start="url(#arr-green)" marker-end="url(#arr-green)"/><rect x="1049.25" y="662" width="101.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1100" y="673" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">R/W AuditReport</text><path d="M 1468 755 L 1468 738 L 1410 738 L 1410 118 L 595 118" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="804.85" y="94" width="150.29999999999998" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="880" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Buyer Login Credentials</text><path d="M 1440 790 L 970 790 L 970 815" fill="none" stroke="#059669" stroke-width="1.6"   marker-end="url(#arr-green)"/><rect x="1165.1" y="766" width="119.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1225" y="777" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">Evaluation Request</text><path d="M 1035 856 L 1165 856" fill="none" stroke="#059669" stroke-width="1.6"  marker-start="url(#arr-green)" marker-end="url(#arr-green)"/><rect x="1037.05" y="832" width="125.89999999999999" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1100" y="843" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#059669">R/W BuyerEvaluation</text><path d="M 970 897 L 970 922 L 1537 922 L 1537 861" fill="none" stroke="#1E3A8A" stroke-width="1.6"   marker-end="url(#arr-navy)"/><rect x="1165.1" y="927" width="119.8" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/><text x="1225" y="938" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">Evaluation Results</text>
+      <rect x="34" y="970" width="1586" height="92" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+      <text x="827" y="996" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">DFD Level 1 — Standard Notation &amp; Verified Inventory</text>
+      <text x="827" y="1019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Rounded Box = Numbered Process (1.0–7.0)   |   Open-Ended Rectangle = Data Store (D1–D6)   |   Rectangle = External Entity (Bidder, Government Buyer, Gemini AI API)</text>
+      <text x="827" y="1039" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Collections (D1–D5): User · CompanyProfile · VaultDoc · AuditReport · BuyerEvaluation   |   D6: Local PDF Storage (server/uploads/)   |   Text Extraction: pdf-parse (No OCR)</text>
+    
+</svg>

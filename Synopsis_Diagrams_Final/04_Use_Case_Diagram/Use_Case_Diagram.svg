@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-open-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-open-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="880" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1400" height="60" fill="#F8FAFC"/>
+  <line x1="0" y1="60" x2="1400" y2="60" stroke="#CBD5E1" stroke-width="1.4"/>
+  <rect x="24" y="14" width="6" height="32" rx="3" fill="#1E3A8A"/>
+  <text x="40" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">BidCompAI — UML Use Case Diagram</text>
+  <text x="40" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Functional capabilities and role separation for Bidder and Government Buyer actors</text>
+  <text x="1374" y="37" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">BidCompAI · GeM Compliance Platform</text>
+  <rect x="230" y="82" width="940" height="696" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2.2"/><path d="M 240 82 H 1160 Q 1170 82 1170 92 V 116 H 230 V 92 Q 230 82 240 82 Z" fill="#1E3A8A"/><text x="700" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">BidCompAI</text>
+      <circle cx="108" cy="381" r="16" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="108" y1="397" x2="108" y2="435" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="86" y1="411" x2="130" y2="411" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="108" y1="435" x2="90" y2="463" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="108" y1="435" x2="126" y2="463" stroke="#1E3A8A" stroke-width="2.3"/>
+      <text x="108" y="483" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Bidder</text>
+      <text x="108" y="500" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">(Vendor / MSME)</text>
+    
+      <circle cx="1292" cy="381" r="16" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="1292" y1="397" x2="1292" y2="435" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="1270" y1="411" x2="1314" y2="411" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="1292" y1="435" x2="1274" y2="463" stroke="#1E3A8A" stroke-width="2.3"/>
+      <line x1="1292" y1="435" x2="1310" y2="463" stroke="#1E3A8A" stroke-width="2.3"/>
+      <text x="1292" y="483" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Government Buyer</text>
+      <text x="1292" y="500" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">(Procurement Officer)</text>
+    
+      <ellipse cx="420" cy="156" rx="134" ry="24" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="160.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Register / Login</text>
+      
+    
+      <ellipse cx="420" cy="222" rx="138" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Manage Company Profile</text>
+      <text x="420" y="235" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(KYC &amp; Turnover Details)</text>
+    
+      <ellipse cx="420" cy="288" rx="138" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="285" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Manage Document Vault</text>
+      <text x="420" y="301" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Statutory PDF Certificates)</text>
+    
+      <ellipse cx="420" cy="354" rx="138" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="351" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Upload Tender PDF</text>
+      <text x="420" y="367" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(or Select Bid Preset)</text>
+    
+      <ellipse cx="420" cy="422" rx="140" ry="26" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="419" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Run AI Compliance Audit</text>
+      <text x="420" y="435" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(pdf-parse + Gemini AI)</text>
+    
+      <ellipse cx="420" cy="500" rx="144" ry="26" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="497" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">View Readiness Score</text>
+      <text x="420" y="513" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">&amp; Compliance Gaps</text>
+    
+      <ellipse cx="420" cy="588" rx="138" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="585" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Re-verify Compliance</text>
+      <text x="420" y="601" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Iterative Score Update)</text>
+    
+      <ellipse cx="420" cy="662" rx="138" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="659" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Auto-Draft Declarations</text>
+      <text x="420" y="675" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(MII, Non-Blacklisting, EMD)</text>
+    
+      <ellipse cx="420" cy="734" rx="138" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="420" y="738.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">View / Download Audit Report</text>
+      
+    
+      <ellipse cx="705" cy="354" rx="92" ry="26" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="705" y="351" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Validate PDF</text>
+      <text x="705" y="367" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(%PDF- &amp; /Encrypt)</text>
+    
+      <ellipse cx="985" cy="225" rx="134" ry="25" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="985" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Buyer Login</text>
+      <text x="985" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Role-Based Auth)</text>
+    
+      <ellipse cx="985" cy="345" rx="138" ry="26" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="985" y="342" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Access Buyer Dashboard</text>
+      <text x="985" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Evaluation Overview)</text>
+    
+      <ellipse cx="985" cy="465" rx="138" ry="26" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="985" y="462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Buyer Evaluation</text>
+      <text x="985" y="478" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Tender Evaluation)</text>
+    
+      <ellipse cx="985" cy="585" rx="138" ry="26" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"  filter="url(#sh)"/>
+      <text x="985" y="582" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Review Compliance Results</text>
+      <text x="985" y="598" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Audit &amp; Compliance Summary)</text>
+    <line x1="136" y1="388" x2="286" y2="156" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="394" x2="282" y2="222" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="400" x2="282" y2="288" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="406" x2="282" y2="354" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="412" x2="280" y2="422" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="418" x2="276" y2="500" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="424" x2="282" y2="588" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="430" x2="282" y2="662" stroke="#1E3A8A" stroke-width="1.5"/><line x1="136" y1="436" x2="282" y2="734" stroke="#1E3A8A" stroke-width="1.5"/><line x1="1264" y1="397" x2="1119" y2="225" stroke="#1E3A8A" stroke-width="1.5"/><line x1="1264" y1="407" x2="1123" y2="345" stroke="#1E3A8A" stroke-width="1.5"/><line x1="1264" y1="417" x2="1123" y2="465" stroke="#1E3A8A" stroke-width="1.5"/><line x1="1264" y1="427" x2="1123" y2="585" stroke="#1E3A8A" stroke-width="1.5"/><line x1="544" y1="300" x2="644" y2="334" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-open-blue)"/><rect x="575.75" y="293.5" width="68.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="610" y="304" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-style="italic" font-weight="600" fill="#2563EB">«include»</text><line x1="558" y1="354" x2="613" y2="354" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-open-blue)"/><rect x="551.75" y="329.5" width="68.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="586" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-style="italic" font-weight="600" fill="#2563EB">«include»</text><line x1="544" y1="408" x2="644" y2="374" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-open-blue)"/><rect x="575.75" y="393.5" width="68.5" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><text x="610" y="404" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-style="italic" font-weight="600" fill="#2563EB">«include»</text><rect x="230" y="798" width="940" height="60" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/><text x="700" y="822" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">UML Use Case Legend</text><text x="700" y="844" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Solid Ellipse = System Use Case   |   Solid Line = Actor Association   |   Dashed Arrow «include» = Mandatory Sub-process</text>
+</svg>

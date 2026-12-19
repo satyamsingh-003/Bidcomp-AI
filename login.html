@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BidCompAI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--slate-50); }
+
+    .auth-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-xl);
+      padding: 2.25rem;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* Left panel decorative circles */
+    .auth-left .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .gov-emblem {
+      width: 60px; height: 60px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .security-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.875rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+    }
+    .security-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      flex-shrink: 0;
+    }
+
+    .auth-card-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    #roleSubtitle {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      margin-bottom: 1.5rem;
+    }
+
+    .forgot-link {
+      font-size: 0.8rem;
+      color: var(--navy-600);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    .forgot-link:hover { color: var(--navy-900); text-decoration: underline; }
+
+    .demo-block {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 1.125rem;
+    }
+    .demo-block-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-400);
+      margin-bottom: 0.75rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      background: white;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      margin-top: 0.6rem;
+      cursor: pointer;
+    }
+    .toggle-row-text {
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .auth-footer-link {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      margin-top: 1.25rem;
+    }
+    .auth-footer-link a {
+      color: var(--navy-700);
+      font-weight: 600;
+    }
+    .auth-footer-link a:hover { text-decoration: underline; }
+
+    /* Reset modal specific */
+    .forgot-success { display: none; }
+  </style>
+</head>
+<body data-page="login">
+
+<div class="auth-layout">
+
+  <!-- ── LEFT PANEL ──────────────────────────────────────────────────── -->
+  <div class="auth-left">
+    <!-- Decorative circles -->
+    <div class="deco-circle" style="width:300px;height:300px;top:-80px;right:-80px;"></div>
+    <div class="deco-circle" style="width:200px;height:200px;bottom:100px;left:-60px;"></div>
+    <div class="deco-circle" style="width:120px;height:120px;bottom:60px;right:40px;"></div>
+
+    <!-- Top content -->
+    <div style="position:relative; z-index:1;">
+      <div class="gov-emblem">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+
+      <div style="margin-bottom:0.5rem;">
+        <span style="font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.4);">Government of India · GeM Platform</span>
+      </div>
+      <h1 style="font-size:clamp(1.5rem,2.5vw,2rem); font-weight:800; color:white; line-height:1.2; margin-bottom:0.75rem;">
+        GeM Bid Compliance<br/>Platform
+      </h1>
+      <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:2.5rem; line-height:1.6;">
+        Secure. Transparent. Compliant.
+      </p>
+
+      <!-- Trust items -->
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600; color:white;">AI-Powered Compliance Audit</div>
+            <div style="font-size:0.75rem; color:rgba(255,255,255,0.5);">18+ GeM clauses verified in &lt;5 seconds</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600; color:white;">Seamless GeM Integration</div>
+            <div style="font-size:0.75rem; color:rgba(255,255,255,0.5);">Direct sync with GeM portal API</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600; color:white;">Real-time Bid Verification</div>
+            <div style="font-size:0.75rem; color:rgba(255,255,255,0.5);">Live PAN, GSTIN &amp; Udyam status</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom security badges -->
+    <div style="position:relative; z-index:1;">
+      <div class="security-badges">
+        <div class="security-badge">
+          <div class="security-badge-dot"></div>
+          Approved Gov-Tech Platform · MeitY Registered
+        </div>
+        <div class="security-badge">
+          <div class="security-badge-dot"></div>
+          Supporting Digital India &amp; Make in India
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT PANEL ─────────────────────────────────────────────────── -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- Brand -->
+      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.5rem;">
+        <div style="width:28px;height:28px;background:linear-gradient(135deg,var(--navy-700),var(--navy-500));border-radius:7px;display:flex;align-items:center;justify-content:center;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span style="font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--navy-900);">BidCompAI</span>
+      </div>
+
+      <!-- Role tabs -->
+      <div class="role-tabs" style="margin-bottom:1.5rem;" role="tablist" aria-label="Login role">
+        <button class="role-tab active" id="tabBidder" role="tab" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Bidder
+        </button>
+        <button class="role-tab" id="tabBuyer" role="tab" aria-selected="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Buyer
+        </button>
+      </div>
+
+      <h2 class="auth-card-title">Welcome back</h2>
+      <p id="roleSubtitle">Sign in to access your Bid Compliance Dashboard</p>
+
+      <!-- Alert -->
+      <div id="loginAlert" class="alert" style="display:none; margin-bottom:1rem;"></div>
+
+      <!-- Form -->
+      <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:1rem;">
+
+        <div class="form-group">
+          <label class="form-label" for="emailInput">Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <input type="email" class="form-input" id="emailInput" placeholder="bidder@company.com" autocomplete="email" />
+          </div>
+          <span class="form-error" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="form-label" for="passwordInput">Password</label>
+            <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot Password?</a>
+          </div>
+          <div class="input-wrapper" style="position:relative;">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input type="password" class="form-input" id="passwordInput" placeholder="Enter your password" autocomplete="current-password" style="padding-right:2.8rem;" />
+            <button class="input-action" id="pwdToggle" type="button" aria-label="Show password">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="form-error" id="pwdError"></span>
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary btn-full btn-lg" id="signInBtn" style="margin-bottom:1.25rem;">
+        <span class="btn-text">Sign In as Bidder →</span>
+      </button>
+
+      <!-- Divider -->
+      <div class="divider" style="margin-bottom:1.25rem;">or quick access</div>
+
+      <!-- Demo logins -->
+      <div class="demo-block" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div class="demo-block-label">Demo Access — No Account Needed</div>
+
+        <!-- Bidder demo -->
+        <div>
+          <button class="btn btn-demo-bidder btn-full" id="demoBidderBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            1-Click Demo Bidder Login
+          </button>
+
+          <label class="toggle-row" for="firstTimeToggle">
+            <label class="toggle">
+              <input type="checkbox" id="firstTimeToggle" checked />
+              <span class="toggle-track"></span>
+            </label>
+            <span class="toggle-row-text" id="toggleLabel">First-time Bidder (test KYC Onboarding)</span>
+          </label>
+        </div>
+
+        <!-- Buyer demo -->
+        <button class="btn btn-demo-buyer btn-full" id="demoBuyerBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          1-Click Demo Buyer Login
+        </button>
+      </div>
+
+      <!-- Footer link -->
+      <div class="auth-footer-link">
+        Don't have an account? <a href="register.html">Register now</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── FORGOT PASSWORD MODAL ───────────────────────────────────────────── -->
+<div class="modal-backdrop" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h3 id="forgotModalTitle" style="font-size:1.1rem; font-weight:800;">Reset Password</h3>
+        <p style="font-size:0.8rem; color:var(--slate-500); margin-top:0.25rem;">We'll send a secure reset link to your registered email.</p>
+      </div>
+      <button class="modal-close" id="forgotModalClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="forgotEmailInput">Registered Email Address</label>
+        <div class="input-wrapper">
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <input type="email" class="form-input" id="forgotEmailInput" placeholder="Enter your registered email" />
+        </div>
+      </div>
+      <div id="forgotResult"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('forgotModal').classList.remove('open'); document.body.style.overflow='';">Cancel</button>
+      <button class="btn btn-primary" id="forgotSubmitBtn">
+        <span class="btn-text">Send Reset Link</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

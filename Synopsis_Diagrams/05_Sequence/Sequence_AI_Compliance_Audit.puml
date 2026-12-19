@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor Bidder
+participant "Frontend\n(audit-new / api.js)" as FE
+participant "Express.js Backend\n(auditController)" as BE
+participant "Auth Middleware\n(protect + requireRole)" as Auth
+participant "PDF Upload MW\n(multer + integrity)" as Upload
+participant "pdf-parse" as PDF
+participant "Gemini API\n(gemini-1.5-flash)" as Gemini
+database "MongoDB Atlas" as DB
+
+Bidder -> FE : 1. Select GeM Tender PDF & Click Scan
+activate FE
+FE -> BE : 2. POST /api/audits/run (FormData + bidcomp_token)
+activate BE
+
+BE -> Auth : 3. protect() & requireRole("bidder")
+activate Auth
+Auth --> BE : 3a. Verified req.user
+deactivate Auth
+
+BE -> Upload : 4. multer.single("file") + validatePdfIntegrity()
+activate Upload
+Upload --> BE : 4a. File saved (%PDF-, no /Encrypt)
+deactivate Upload
+
+BE -> PDF : 5. pdfParse(fileBuffer)
+activate PDF
+PDF --> BE : 5a. Extracted bidText
+deactivate PDF
+
+BE -> DB : 6. Promise.all(CompanyProfile.findOne, VaultDoc.find)
+activate DB
+DB --> BE : 6a. Bidder KYC Profile & Vault Docs
+deactivate DB
+
+alt GEMINI_API_KEY configured & reachable
+  BE -> Gemini : 7. generateContent(prompt)
+  activate Gemini
+  Gemini --> BE : 7a. Structured 10-clause JSON & score
+  deactivate Gemini
+else Fallback (Key missing or API error)
+  BE -> BE : 8. evaluateDeterministic(bidSpec, profile, vaultDocs)
+end
+
+BE -> DB : 9. AuditReport.create(score, clauses, versions[v1])
+activate DB
+DB --> BE : 9a. Saved AuditReport
+deactivate DB
+
+BE --> FE : 10. 201 Created { ok: true, audit, source }
+deactivate BE
+FE --> Bidder : 10a. Render Readiness Score & Clause Breakdown
+deactivate FE
+@enduml

@@ -1,0 +1,56 @@
+flowchart TB
+    subgraph L1["Layer 1: Presentation Layer (11 HTML5/CSS3/Vanilla JS Pages)"]
+      UI_Auth["Public & Auth UI\n(index, login, register, auth.js)"]
+      UI_Dash["Bidder Dashboard\n(bidder-dashboard.html, dashboard.js)"]
+      UI_KYC["KYC Management\n(bidder-profile.html, segmented-inputs.js, profile.js)"]
+      UI_Vault["Smart Document Vault\n(bidder-vault.html, vault.js, vault-page.js)"]
+      UI_Audit["AI Audit Interface\n(bidder-audit-new/result.html, audit-wizard.js)"]
+      UI_Buyer["Buyer Evaluation Interface\n(buyer-dashboard/evaluate.html, report.html)"]
+      UI_API["api.js (Fetch + credentials:'include') & layout.js"]
+    end
+
+    subgraph L2["Layer 2: Application / Backend Layer (Node.js + Express.js :5000)"]
+      Routes["REST API Router (/api/auth, /api/bidder, /api/audits, /api/buyer/evaluations)"]
+      Ctrl_Auth["authController.js"]
+      Ctrl_Bidder["bidderController.js"]
+      Ctrl_Audit["auditController.js & demoAuditController.js"]
+      Ctrl_Buyer["buyerController.js (screenBidder)"]
+      MW_RBAC["auth.js Middleware (protect, requireRole)"]
+    end
+
+    subgraph L3["Layer 3: Security Layer"]
+      Bcrypt["bcryptjs Password Hashing (salt=10)"]
+      JWT["JWT (7d) & HTTP-Only Cookie (bidcomp_token)"]
+      Guard["upload.js PDF Guardrails (.pdf, <=10MB, %PDF-, no /Encrypt)"]
+    end
+
+    subgraph L4["Layer 4: Document Processing & AI Layer"]
+      Multer["Multer Disk Upload"]
+      PdfParse["pdf-parse Text Extraction"]
+      Gemini["geminiService.js (@google/generative-ai: gemini-1.5-flash)"]
+      Det["Deterministic Rules & Readiness Scorer (0-100)"]
+    end
+
+    subgraph L5["Layer 5: Data Storage Layer"]
+      Mongo[("MongoDB Atlas + Mongoose ODM")]
+      M1["User"]
+      M2["CompanyProfile"]
+      M3["VaultDoc"]
+      M4["AuditReport"]
+      M5["BuyerEvaluation"]
+      Disk[("Local Disk: server/uploads/")]
+    end
+
+    ExtGemini["Google Gemini AI Cloud API"]
+
+    L1 <-->|"REST JSON / FormData + Cookie"| Routes
+    Routes --> MW_RBAC
+    MW_RBAC --> JWT
+    Routes --> Ctrl_Auth & Ctrl_Bidder & Ctrl_Audit & Ctrl_Buyer
+    Ctrl_Auth --> Bcrypt & JWT
+    Ctrl_Bidder & Ctrl_Audit --> Guard --> Multer --> PdfParse
+    Ctrl_Audit --> Gemini <-->|"HTTPS Prompt/JSON"| ExtGemini
+    Gemini -.->|"Fallback"| Det
+    Ctrl_Auth & Ctrl_Bidder & Ctrl_Audit & Ctrl_Buyer <-->|"Mongoose R/W"| Mongo
+    Mongo --- M1 & M2 & M3 & M4 & M5
+    Multer <-->|"PDF R/W"| Disk

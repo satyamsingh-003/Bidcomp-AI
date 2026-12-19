@@ -1,0 +1,104 @@
+erDiagram
+    USER ||--o| COMPANY_PROFILE : "has 1:1 (userId unique)"
+    USER ||--o{ VAULT_DOC : "uploads 1:N (userId)"
+    USER ||--o{ AUDIT_REPORT : "generates 1:N (userId)"
+    USER ||--o{ BUYER_EVALUATION : "creates 1:N (buyerId)"
+    AUDIT_REPORT ||--|{ CLAUSE_EMBEDDED : "embeds clauses[]"
+    AUDIT_REPORT ||--|{ VERSION_EMBEDDED : "embeds versions[]"
+    BUYER_EVALUATION ||--|{ BIDDER_ROW_EMBEDDED : "embeds bidders[2..4]"
+
+    USER {
+        ObjectId _id PK
+        string name
+        string email UK
+        string passwordHash
+        string role
+        boolean isProfileComplete
+    }
+
+    COMPANY_PROFILE {
+        ObjectId _id PK
+        ObjectId userId FK
+        string companyName
+        string authorizedSignatory
+        string pan
+        string entityType
+        string gstin
+        string udyam
+        string ifsc
+        boolean panVerified
+        boolean gstinVerified
+        boolean ifscVerified
+        number turnoverFY1
+        number turnoverFY2
+        number turnoverFY3
+        number avgTurnover
+    }
+
+    VAULT_DOC {
+        ObjectId _id PK
+        ObjectId userId FK
+        string category
+        string title
+        string fileName
+        string filePath
+        number fileSizeBytes
+        date issueDate
+        date validTill
+        string extractedPan
+        string extractedGstin
+        string status
+    }
+
+    AUDIT_REPORT {
+        ObjectId _id PK
+        ObjectId userId FK
+        string bidId
+        string bidTitle
+        string department
+        date bidEndDate
+        number minTurnoverLakhs
+        number pastExperienceYears
+        boolean mseExemptionApplicable
+        number score
+        string status
+        object declarations
+    }
+
+    CLAUSE_EMBEDDED {
+        string code
+        string title
+        string requirement
+        string evidence
+        string status
+        number pageRef
+        string fixAction
+    }
+
+    VERSION_EMBEDDED {
+        number version
+        number score
+        date timestamp
+        string summary
+    }
+
+    BUYER_EVALUATION {
+        ObjectId _id PK
+        ObjectId buyerId FK
+        string bidId
+        string category
+    }
+
+    BIDDER_ROW_EMBEDDED {
+        string name
+        number score
+        string status
+        string reason
+        string panCheck
+        string gstCheck
+        string udyamCheck
+        number turnoverLakhs
+        string isoStatus
+        string techStatus
+        string emdStatus
+    }

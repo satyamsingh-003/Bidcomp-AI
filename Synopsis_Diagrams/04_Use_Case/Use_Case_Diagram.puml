@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+
+actor "Bidder\n(Vendor / MSME)" as Bidder
+actor "Government Buyer\n(Procurement Officer)" as Buyer
+
+rectangle "BidCompAI" {
+  usecase "Register / Login" as UC_Auth
+  usecase "Manage Company Profile" as UC_Profile
+  usecase "Manage Document Vault" as UC_Vault
+  usecase "Upload Tender PDF" as UC_Upload
+  usecase "Validate PDF (%PDF- & /Encrypt)" as UC_Validate
+  usecase "Run AI Compliance Audit" as UC_Audit
+  usecase "View Readiness Score & Gaps" as UC_Score
+  usecase "Re-verify Compliance" as UC_Reverify
+  usecase "Auto-Draft Declarations" as UC_Decl
+  usecase "View / Download Audit Report" as UC_Report
+
+  usecase "Buyer Login" as UC_BLogin
+  usecase "Access Buyer Dashboard" as UC_BDash
+  usecase "Buyer Evaluation" as UC_BEval
+  usecase "Review Compliance Results" as UC_BReview
+}
+
+Bidder --> UC_Auth
+Bidder --> UC_Profile
+Bidder --> UC_Vault
+Bidder --> UC_Upload
+Bidder --> UC_Audit
+Bidder --> UC_Score
+Bidder --> UC_Reverify
+Bidder --> UC_Decl
+Bidder --> UC_Report
+
+Buyer --> UC_BLogin
+Buyer --> UC_BDash
+Buyer --> UC_BEval
+Buyer --> UC_BReview
+
+UC_Vault ..> UC_Validate : <<include>>
+UC_Upload ..> UC_Validate : <<include>>
+UC_Audit ..> UC_Validate : <<include>>
+@enduml

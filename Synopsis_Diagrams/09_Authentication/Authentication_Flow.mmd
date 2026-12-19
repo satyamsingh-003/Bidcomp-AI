@@ -1,0 +1,18 @@
+flowchart TD
+    subgraph PhaseA["Phase A: Login / Registration & Cookie Issuance"]
+      A1["User submits Credentials + Role Tab"] --> A2["User.findOne({email}).select('+passwordHash')"]
+      A2 --> A3{"Role matches\n& bcrypt.compare()?"}
+      A3 -->|"No"| A4["401 / 403 Error"]
+      A3 -->|"Yes"| A5["jwt.sign({id, role}, JWT_SECRET, 7d)"]
+      A5 --> A6["Set HTTP-Only Cookie: bidcomp_token"]
+      A6 --> A7["Redirect by Role & isProfileComplete"]
+    end
+
+    subgraph PhaseB["Phase B: Protected Request & RBAC"]
+      B1["API Request (with bidcomp_token cookie)"] --> B2["protect(): Extract Cookie / Bearer Token"]
+      B2 --> B3{"jwt.verify() &\nUser exists?"}
+      B3 -->|"No"| B4["401 Unauthorized"]
+      B3 -->|"Yes"| B5["requireRole('bidder' | 'buyer')"]
+      B5 -->|"Mismatch"| B6["403 Forbidden"]
+      B5 -->|"Match"| B7["Execute Controller"]
+    end

@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph FE["Frontend (Browser)"]
+      AuthUI["Auth & Landing UI"]
+      BidderUI["Bidder Portal UI"]
+      BuyerUI["Buyer & Certificate UI"]
+      ClientAPI["api.js + layout.js + state.js"]
+      AuthUI & BidderUI & BuyerUI --> ClientAPI
+    end
+
+    subgraph BE["Express.js Backend (:5000)"]
+      Router["server/index.js + Routes"]
+      MW["Middleware (auth.js, upload.js)"]
+      Ctrl["Controllers (Auth, Bidder, Audit, Demo, Buyer)"]
+      Engine["geminiService.js + pdf-parse"]
+      Models["Mongoose Models (5 Schemas)"]
+      Router --> MW --> Ctrl --> Engine
+      Ctrl --> Models
+    end
+
+    subgraph EXT["External & Storage"]
+      Gemini["Google Gemini API"]
+      Mongo[("MongoDB Atlas")]
+      Disk[("server/uploads/")]
+    end
+
+    ClientAPI <-->|"REST + HTTP-Only Cookie"| Router
+    Engine <-->|"HTTPS"| Gemini
+    Models <-->|"Mongoose TLS"| Mongo
+    MW & Engine <-->|"PDF R/W"| Disk
